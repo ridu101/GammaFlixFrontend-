@@ -30,12 +30,13 @@ export function parseDurationToSeconds(durationStr) {
 
 export function getTitleHref(item) {
   if (!item) return "/";
-  if (item.type === "channel") return "/live-tv";
+  if (item.type === "channel") return `/live-tv?channel=${encodeURIComponent(item.id)}`;
   if (item.type === "music" || item.type === "sport") return `/watch/${item.id}`;
   return `/title/${item.slug || item.id}`;
 }
 
 export function getWatchHref(item) {
   if (!item) return "/";
+  if (item.type === "channel") return `/live-tv?channel=${encodeURIComponent(item.id)}`;
   return `/watch/${item.id}`;
 }

@@ -71,7 +71,7 @@ export default function NewsClient({ newsChannels = [], documentaries = [] }) {
                       </p>
                     </div>
                     <Link
-                      href={`/watch/${ch.id}`}
+                      href={`/live-tv?channel=${encodeURIComponent(ch.id)}`}
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#ED1C24] hover:bg-[#B5121B] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />

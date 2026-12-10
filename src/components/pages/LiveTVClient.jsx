@@ -73,7 +73,7 @@ export default function LiveTVClient({ initialChannels = [] }) {
                       </p>
                     </div>
                     <Link
-                      href={`/watch/${ch.id}`}
+                      href={`/live-tv?channel=${encodeURIComponent(ch.id)}`}
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ED1C24] hover:bg-[#B5121B] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
                     >
@@ -125,7 +125,7 @@ export default function LiveTVClient({ initialChannels = [] }) {
                 </div>
 
                 <Link
-                  href={`/watch/${selectedChannel.id}`}
+                  href={`/live-tv?channel=${encodeURIComponent(selectedChannel.id)}`}
                   className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#ED1C24] hover:bg-[#B5121B] text-white text-sm font-semibold transition-colors"
                 >
                   <Play className="w-4 h-4 fill-current" />

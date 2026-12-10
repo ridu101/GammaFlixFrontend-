@@ -1,6 +1,5 @@
 import { categoryService } from "@/services/categoryService.js";
 import { dramaService } from "@/services/dramaService.js";
-import { liveTVService } from "@/services/liveTVService.js";
 import { movieService } from "@/services/movieService.js";
 import { sportsService } from "@/services/sportsService.js";
 import WatchClient from "@/components/pages/WatchClient.jsx";
@@ -16,9 +15,6 @@ async function resolveWatchMedia(id) {
   }
   if (!found) {
     found = await sportsService.getSportById(id);
-  }
-  if (!found) {
-    found = await liveTVService.getChannelById(id);
   }
 
   const related = await movieService.getMovies();

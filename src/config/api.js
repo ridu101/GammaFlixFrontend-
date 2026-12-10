@@ -1,6 +1,6 @@
 export const API_CONFIG = {
   BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || "",
-  USE_MOCK_DATA: true,
+  USE_MOCK_DATA: process.env.NEXT_PUBLIC_USE_MOCK_DATA !== "false",
   REQUEST_TIMEOUT_MS: 8000,
   ENDPOINTS: {
     CATEGORIES: "/api/categories",

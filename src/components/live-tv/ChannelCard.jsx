@@ -12,7 +12,7 @@ export default function ChannelCard({ channel }) {
 
   return (
     <Link
-      href={`/watch/${channel.id}`}
+      href={`/live-tv?channel=${encodeURIComponent(channel.id)}`}
       aria-label={`Watch ${channel.name} live`}
       className="group flex w-[112px] shrink-0 flex-col items-center gap-2 rounded-2xl p-2.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/[0.035] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ED1C24]"
     >

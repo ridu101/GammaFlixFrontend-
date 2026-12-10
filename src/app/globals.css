@@ -276,7 +276,7 @@
 }
 
 .gf-navbar-shell {
-  width: clamp(0px, calc(100% - 2rem), 1360px);
+  width: clamp(0px, calc(100% - 1.5rem), 1480px);
   margin-top: 12px;
   border-radius: 0.5rem;
   transition:
@@ -334,6 +334,18 @@
 }
 .gf-no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.gf-live-player:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.gf-live-player:fullscreen video {
+  object-fit: contain;
 }
 
 ::-webkit-scrollbar {
