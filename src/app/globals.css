@@ -1,0 +1,384 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/navigation";
+
+:root {
+  --gf-bg: #080808;
+  --gf-surface: #111111;
+  --gf-elevated: #191919;
+  --gf-red: #ed1c24;
+  --gf-red-deep: #b5121b;
+  --gf-white: #ffffff;
+  --gf-soft-white: #f2f2f2;
+  --gf-muted: #a3a3a3;
+  --gf-border: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--gf-bg);
+    color: var(--gf-white);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--gf-bg);
+    color: var(--gf-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display), system-ui, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gf-red);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle cinema film grain */
+.gf-film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* GammaFlix Red Elevation & Card Shadow */
+.gf-card-shadow {
+  box-shadow:
+    0 22px 48px -18px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.gf-card-shadow:hover {
+  box-shadow:
+    0 28px 60px -16px rgba(237, 28, 36, 0.28),
+    0 0 0 1px rgba(237, 28, 36, 0.65);
+}
+
+.gf-expand-card {
+  position: relative;
+  z-index: 1;
+}
+
+.gf-expand-card:hover,
+.gf-expand-card:focus-within,
+.gf-expand-card.is-open {
+  z-index: 20;
+}
+
+.gf-expand-card__surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition:
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.gf-expand-card__art {
+  transform: scale(1);
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.gf-expand-card__hover-only {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.gf-expand-card__drawer {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    visibility 300ms ease;
+}
+
+.gf-expand-card__drawer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gf-expand-card.is-open .gf-expand-card__surface {
+  border-color: rgba(237, 28, 36, 0.72);
+  box-shadow:
+    0 24px 54px -12px rgba(0, 0, 0, 0.96),
+    0 0 24px -6px rgba(237, 28, 36, 0.34);
+}
+
+.gf-expand-card.is-open .gf-expand-card__art {
+  transform: scale(1.06);
+}
+
+.gf-expand-card.is-open .gf-expand-card__hover-only {
+  opacity: 1;
+}
+
+.gf-expand-card.is-open .gf-expand-card__drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .gf-expand-card:hover .gf-expand-card__surface,
+  .gf-expand-card:focus-within .gf-expand-card__surface {
+    border-color: rgba(237, 28, 36, 0.8);
+    box-shadow:
+      0 28px 68px -12px rgba(0, 0, 0, 0.98),
+      0 0 32px -6px rgba(237, 28, 36, 0.38);
+  }
+
+  .gf-expand-card:hover .gf-expand-card__art,
+  .gf-expand-card:focus-within .gf-expand-card__art {
+    transform: scale(1.07);
+  }
+
+  .gf-expand-card:hover .gf-expand-card__hover-only,
+  .gf-expand-card:focus-within .gf-expand-card__hover-only {
+    opacity: 1;
+  }
+
+  .gf-expand-card:hover .gf-expand-card__drawer,
+  .gf-expand-card:focus-within .gf-expand-card__drawer {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+@property --gf-card-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.gf-card-running-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--gf-card-angle),
+    transparent 0deg 300deg,
+    rgba(237, 28, 36, 0.25) 322deg,
+    #ff454d 340deg,
+    rgba(237, 28, 36, 0.45) 350deg,
+    transparent 360deg
+  );
+  filter: drop-shadow(0 0 4px rgba(237, 28, 36, 0.65));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 180ms ease;
+}
+
+.gf-card-running-border:hover::after,
+.gf-card-running-border:focus-within::after {
+  opacity: 1;
+  animation: gfCardBorderRun 2.8s linear infinite;
+}
+
+@keyframes gfCardBorderRun {
+  to {
+    --gf-card-angle: 360deg;
+  }
+}
+
+/* Shimmer loader */
+@keyframes gfShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gf-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(25, 25, 25, 0.85) 25%,
+    rgba(48, 48, 48, 0.85) 50%,
+    rgba(25, 25, 25, 0.85) 75%
+  );
+  background-size: 200% 100%;
+  animation: gfShimmer 1.5s infinite linear;
+}
+
+/* Slow ambient cinema breathing */
+@keyframes gfAmbientFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.01);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) scale(1.045);
+  }
+}
+
+.gf-ambient-float {
+  animation: gfAmbientFloat 14s ease-in-out infinite;
+}
+
+/* Floating card drift for spatial composition */
+@keyframes gfCardDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.gf-card-drift {
+  animation: gfCardDrift 7s ease-in-out infinite;
+}
+
+.gf-navbar-glass {
+  isolation: isolate;
+  background-color: rgba(12, 8, 9, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 10px 28px -24px rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+
+.gf-navbar-shell {
+  width: clamp(0px, calc(100% - 2rem), 1360px);
+  margin-top: 12px;
+  border-radius: 0.5rem;
+  transition:
+    background-color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.gf-navbar-glass--hero {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(8, 8, 8, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 36px -24px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.gf-navbar-glass::before {
+  content: "";
+  position: absolute;
+  inset: -14px -2% -2px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(237, 28, 36, 0.12), transparent 64%);
+  filter: blur(18px);
+  opacity: 0.55;
+  border-radius: inherit;
+}
+
+.gf-navbar-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015) 54%, rgba(8, 5, 6, 0.18)),
+    linear-gradient(105deg, rgba(237, 28, 36, 0.045), transparent 48%, rgba(237, 28, 36, 0.04));
+  border-radius: inherit;
+}
+
+.gf-navbar-glass--scrolled {
+  background-color: rgba(10, 8, 9, 0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.gf-navbar-glass--scrolled::before {
+  opacity: 0.38;
+}
+
+.gf-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.gf-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ed1c24;
+}
+
+.gf-swiper {
+  overflow: visible !important;
+}
+
+.gf-carousel-arrow.swiper-button-disabled,
+.gf-carousel-arrow.swiper-button-lock {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.gf-swiper .swiper-slide {
+  position: relative;
+  z-index: 1;
+}
+
+.gf-swiper .swiper-slide:hover,
+.gf-swiper .swiper-slide:focus-within {
+  z-index: 60 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "GammaFlix",
+  "description": "GammaFlix — Next-Generation OTT Streaming Platform for Cinema, Series, Live TV, Sports, Music & Kids.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

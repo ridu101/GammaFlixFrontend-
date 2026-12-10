@@ -1,0 +1,22 @@
+export const API_CONFIG = {
+  BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || "",
+  USE_MOCK_DATA: true,
+  REQUEST_TIMEOUT_MS: 8000,
+  ENDPOINTS: {
+    CATEGORIES: "/api/categories",
+    HOT_AND_FRESH: "/api/collections/hot-and-fresh",
+    TOP_TEN: "/api/collections/top-10",
+    DRAMAS: "/api/dramas",
+    MOVIES: "/api/movies",
+    SPORTS: "/api/sports",
+    CARTOONS: "/api/cartoons",
+    CHANNELS: "/api/live-tv/channels",
+    SEARCH: "/api/search",
+    AUTH_SEND_OTP: "/api/auth/otp/send",
+    AUTH_VERIFY_OTP: "/api/auth/otp/verify",
+    AUTH_LOGOUT: "/api/auth/logout",
+    USER_PROFILE: "/api/user/profile",
+    PLANS: "/api/subscription/plans",
+    SUBSCRIBE_DEMO: "/api/subscription/select",
+  },
+};

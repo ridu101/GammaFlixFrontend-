@@ -1,0 +1,7 @@
+<svg width="220" height="44" viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="4" width="36" height="36" rx="8" fill="#111111" stroke="#ED1C24" stroke-width="2"/>
+  <path d="M14 14H28V19H19V25H26V30H14V14Z" fill="#FFFFFF"/>
+  <polygon points="24,19 32,24.5 24,30" fill="#ED1C24"/>
+  <text x="48" y="30" fill="#FFFFFF" font-family="Outfit, system-ui, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.6">GAMMA</text>
+  <text x="142" y="30" fill="#ED1C24" font-family="Outfit, system-ui, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.6">FLIX</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" fill="none">
+  <defs>
+    <linearGradient id="tv-bg" x1="120" y1="30" x2="1090" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#151013"/>
+      <stop offset=".52" stop-color="#10151B"/>
+      <stop offset="1" stop-color="#08090C"/>
+    </linearGradient>
+    <linearGradient id="tv-screen" x1="510" y1="72" x2="1048" y2="422" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#15313A"/>
+      <stop offset=".48" stop-color="#11232D"/>
+      <stop offset="1" stop-color="#190E17"/>
+    </linearGradient>
+    <linearGradient id="tv-frame" x1="710" y1="42" x2="932" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B3B40"/>
+      <stop offset=".28" stop-color="#151519"/>
+      <stop offset="1" stop-color="#07080A"/>
+    </linearGradient>
+    <linearGradient id="tv-horizon" x1="789" y1="190" x2="789" y2="392" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F34A4C" stop-opacity=".08"/>
+      <stop offset=".56" stop-color="#E82D36" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#090B10"/>
+    </linearGradient>
+    <radialGradient id="tv-red-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 252 -454 0 826 232)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ED1C24" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#ED1C24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tv-cyan-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 142 -290 0 603 240)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#28C4D0" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#28C4D0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="tv-blur" x="-80" y="-80" width="1360" height="640" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <filter id="play-shadow" x="735" y="160" width="120" height="120" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <clipPath id="screen-clip">
+      <rect x="409" y="70" width="714" height="342" rx="22"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="480" fill="url(#tv-bg)"/>
+  <ellipse cx="820" cy="246" rx="310" ry="176" fill="#ED1C24" fill-opacity=".26" filter="url(#tv-blur)"/>
+  <ellipse cx="526" cy="232" rx="214" ry="146" fill="#18AFBD" fill-opacity=".16" filter="url(#tv-blur)"/>
+  <path d="M0 390 244 206l168 128L587 164l183 174 141-117 289 190v69H0v-90Z" fill="#0C171D" fill-opacity=".72"/>
+  <path d="m0 428 260-182 169 135 166-119 171 146 150-98 284 140v30H0v-52Z" fill="#11161C" fill-opacity=".88"/>
+  <g opacity=".28" stroke="#ED1C24">
+    <path d="M44 0v480M118 0v480M190 0v480M262 0v480"/>
+    <path d="M0 88h328M0 170h328M0 252h328M0 334h328"/>
+  </g>
+  <circle cx="158" cy="149" r="74" stroke="#ED1C24" stroke-opacity=".22" stroke-width="1.5"/>
+  <circle cx="158" cy="149" r="54" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <circle cx="158" cy="149" r="7" fill="#FF424B"/>
+  <rect x="384" y="46" width="766" height="386" rx="34" fill="url(#tv-frame)" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="2"/>
+  <rect x="399" y="61" width="736" height="356" rx="28" fill="#050609"/>
+  <g clip-path="url(#screen-clip)">
+    <rect x="409" y="70" width="714" height="342" fill="url(#tv-screen)"/>
+    <rect x="409" y="70" width="714" height="342" fill="url(#tv-red-glow)"/>
+    <rect x="409" y="70" width="714" height="342" fill="url(#tv-cyan-glow)"/>
+    <circle cx="792" cy="202" r="83" fill="#F04A4D" fill-opacity=".5" filter="url(#play-shadow)"/>
+    <circle cx="792" cy="202" r="72" fill="#F5A26F" fill-opacity=".86"/>
+    <circle cx="792" cy="202" r="58" fill="#E94645" fill-opacity=".82"/>
+    <path d="M409 306c85-29 147-18 211 9 73 31 130 25 199-6 69-30 139-22 203 4 41 16 70 17 101 8v91H409v-106Z" fill="#10151B"/>
+    <path d="M409 344c104-34 180-15 245 13 79 34 137 29 210-1 75-31 160-17 259 19v37H409v-68Z" fill="url(#tv-horizon)"/>
+    <path d="M449 284h25v93h-25zm45-46h30v139h-30zm48 24h24v115h-24zm79-72h36v163h-36zm58 53h21v110h-21zm195-18h31v129h-31zm49-42h39v171h-39zm62 71h24v100h-24zm43-55h33v156h-33z" fill="#090D12" fill-opacity=".82"/>
+    <path d="M409 385h714" stroke="#F45455" stroke-opacity=".72"/>
+    <circle cx="792" cy="241" r="32" fill="#08090C" fill-opacity=".58" stroke="#FFFFFF" stroke-opacity=".58" stroke-width="1.5"/>
+    <path d="m786 228 19 13-19 13v-26Z" fill="#FFFFFF"/>
+    <path d="M435 92h8v8h-8z" fill="#ED1C24"/>
+    <path d="M451 96h94" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+    <path d="M1062 97h36" stroke="#FFFFFF" stroke-opacity=".46" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M725 433h86l17 31H708l17-31Z" fill="#17171B"/>
+  <path d="M685 464h166" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="1080" cy="376" r="3" fill="#ED1C24"/>
+  <path d="M355 75h-74m74 18h-42m42 18h-91" stroke="#FFFFFF" stroke-opacity=".2" stroke-linecap="round"/>
+</svg>

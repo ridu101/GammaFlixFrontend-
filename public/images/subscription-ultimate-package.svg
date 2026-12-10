@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" fill="none">
+  <defs>
+    <linearGradient id="ultimate-bg" x1="120" y1="34" x2="1095" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#150C12"/>
+      <stop offset=".48" stop-color="#171018"/>
+      <stop offset="1" stop-color="#08090C"/>
+    </linearGradient>
+    <linearGradient id="poster-left" x1="358" y1="94" x2="527" y2="401" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#293958"/>
+      <stop offset=".48" stop-color="#6A304C"/>
+      <stop offset="1" stop-color="#120D1A"/>
+    </linearGradient>
+    <linearGradient id="poster-center" x1="589" y1="36" x2="754" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5D1724"/>
+      <stop offset=".48" stop-color="#E34A35"/>
+      <stop offset="1" stop-color="#160D15"/>
+    </linearGradient>
+    <linearGradient id="poster-right" x1="777" y1="88" x2="951" y2="399" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#153D4A"/>
+      <stop offset=".52" stop-color="#3D5265"/>
+      <stop offset="1" stop-color="#0D1019"/>
+    </linearGradient>
+    <radialGradient id="ultimate-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 230 -474 0 701 244)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ED1C24" stop-opacity=".5"/>
+      <stop offset=".52" stop-color="#8E2438" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#08090C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 142 -194 0 706 182)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFC26B" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#FFC26B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="poster-shadow" x="213" y="10" width="776" height="510" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <clipPath id="left-clip">
+      <rect x="290" y="85" width="239" height="320" rx="17"/>
+    </clipPath>
+    <clipPath id="center-clip">
+      <rect x="473" y="35" width="280" height="398" rx="20"/>
+    </clipPath>
+    <clipPath id="right-clip">
+      <rect x="696" y="84" width="242" height="322" rx="17"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="480" fill="url(#ultimate-bg)"/>
+  <rect width="1200" height="480" fill="url(#ultimate-glow)"/>
+  <ellipse cx="611" cy="244" rx="330" ry="178" fill="#ED1C24" fill-opacity=".32" filter="url(#poster-shadow)"/>
+  <path d="M0 354c123-58 242-75 361-45 100 25 190 27 292-6 122-40 247-29 547 62v115H0V354Z" fill="#0B0B10" fill-opacity=".76"/>
+  <g opacity=".36" stroke="#FFB56F">
+    <path d="M44 84h181M74 102h122M1002 118h143M1031 136h95"/>
+    <path d="M95 386h124M991 380h156"/>
+  </g>
+  <circle cx="173" cy="169" r="52" stroke="#ED1C24" stroke-opacity=".44"/>
+  <circle cx="173" cy="169" r="35" stroke="#FFFFFF" stroke-opacity=".2"/>
+  <circle cx="173" cy="169" r="5" fill="#FFB56F"/>
+  <circle cx="1038" cy="232" r="80" fill="#ED1C24" fill-opacity=".2"/>
+  <circle cx="1038" cy="232" r="56" stroke="#FFFFFF" stroke-opacity=".16"/>
+  <circle cx="1038" cy="232" r="34" stroke="#ED1C24" stroke-opacity=".65"/>
+  <path d="m1032 220 18 12-18 12v-24Z" fill="#FFFFFF" fill-opacity=".9"/>
+  <g clip-path="url(#left-clip)">
+    <rect x="290" y="85" width="239" height="320" fill="url(#poster-left)"/>
+    <circle cx="409" cy="191" r="92" fill="#E34662" fill-opacity=".58"/>
+    <path d="M290 281c53-29 89-9 122 10 42 23 72 17 117-5v119H290V281Z" fill="#10121B"/>
+    <path d="M290 327c61-42 119-16 153 1 36 18 56 18 86 8v69H290v-78Z" fill="#19101B"/>
+    <path d="M318 305c20-17 42-18 60 0v67h-60v-67Zm115-28c16-16 34-15 49 1v95h-49v-96Z" fill="#0C0D13"/>
+    <path d="M314 114h102" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <path d="M314 126h57" stroke="#FFFFFF" stroke-opacity=".24" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <rect x="290" y="85" width="239" height="320" rx="17" stroke="#FFFFFF" stroke-opacity=".34" stroke-width="2"/>
+  <g clip-path="url(#center-clip)">
+    <rect x="473" y="35" width="280" height="398" fill="url(#poster-center)"/>
+    <rect x="473" y="35" width="280" height="398" fill="url(#gold-glow)"/>
+    <circle cx="617" cy="179" r="85" fill="#FFD47A" fill-opacity=".72"/>
+    <circle cx="617" cy="179" r="66" fill="#F2784C" fill-opacity=".58"/>
+    <path d="M473 264c47-37 91-25 127-6 54 28 93 23 153-12v187H473V264Z" fill="#27131A"/>
+    <path d="M473 323c56-39 99-26 144 1 45 26 85 28 136 7v102H473V323Z" fill="#120E16"/>
+    <path d="M497 299h20v96h-20zm43-35h27v132h-27zm123 8h23v124h-23zm41 37h24v87h-24z" fill="#0B0C12" fill-opacity=".84"/>
+    <path d="M507 72h121" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/>
+    <path d="M507 85h78" stroke="#FFFFFF" stroke-opacity=".32" stroke-width="2" stroke-linecap="round"/>
+    <path d="M505 392h216" stroke="#FFB56F" stroke-opacity=".75"/>
+  </g>
+  <rect x="473" y="35" width="280" height="398" rx="20" stroke="#FFD6A0" stroke-opacity=".68" stroke-width="2"/>
+  <g clip-path="url(#right-clip)">
+    <rect x="696" y="84" width="242" height="322" fill="url(#poster-right)"/>
+    <circle cx="818" cy="196" r="81" fill="#43B6BC" fill-opacity=".5"/>
+    <path d="M696 271c58-33 86-7 121 8 37 16 74 9 121-22v149H696V271Z" fill="#0C151B"/>
+    <path d="M696 332c49-34 90-26 127-4 44 27 79 24 115 8v70H696v-74Z" fill="#0B0D13"/>
+    <path d="M723 304h24v74h-24zm51-50h32v123h-32zm85 20h28v103h-28z" fill="#111017"/>
+    <path d="M718 112h107" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M718 124h64" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <rect x="696" y="84" width="242" height="322" rx="17" stroke="#FFFFFF" stroke-opacity=".34" stroke-width="2"/>
+  <path d="M263 448h686" stroke="#ED1C24" stroke-opacity=".42" stroke-linecap="round"/>
+  <circle cx="263" cy="448" r="3" fill="#ED1C24"/>
+  <circle cx="949" cy="448" r="3" fill="#ED1C24"/>
+  <circle cx="62" cy="283" r="2" fill="#FFB56F"/>
+  <circle cx="1109" cy="76" r="2" fill="#FFB56F"/>
+</svg>

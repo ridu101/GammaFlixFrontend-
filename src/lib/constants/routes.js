@@ -1,0 +1,32 @@
+export const ROUTES = {
+  HOME: "/",
+  LIVE_TV: "/live-tv",
+  DRAMAS: "/dramas",
+  MOVIES: "/movies",
+  SPORTS: "/sports",
+  SERIES: "/series",
+  KIDS: "/kids",
+  NEWS: "/news",
+  MUSIC: "/music",
+  SEARCH: "/search",
+  TITLE: "/title",
+  WATCH: "/watch",
+  LOGIN: "/login",
+  REGISTER: "/register",
+  PROFILE: "/profile",
+  MY_LIST: "/my-list",
+  CONTINUE_WATCHING: "/continue-watching",
+  PLANS: "/plans",
+  HOT_AND_FRESH: "/hot-and-fresh",
+  TOP_TEN: "/top-10",
+};
+
+export const PRIMARY_NAV_ITEMS = [
+  { label: "Live TV", path: ROUTES.LIVE_TV },
+  { label: "Dramas", path: ROUTES.DRAMAS },
+  { label: "Movies", path: ROUTES.MOVIES },
+  { label: "Sports", path: ROUTES.SPORTS },
+  { label: "Series", path: ROUTES.SERIES },
+  { label: "Kids", path: ROUTES.KIDS },
+  { label: "News", path: ROUTES.NEWS },
+];
