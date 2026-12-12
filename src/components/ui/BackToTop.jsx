@@ -6,6 +6,7 @@ import { ArrowUp } from "lucide-react";
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,7 +21,28 @@ export default function BackToTop() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (!visible) return null;
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return undefined;
+
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const updateVisibility = () => {
+      const bounds = footer.getBoundingClientRect();
+      setFooterVisible(
+        mediaQuery.matches && bounds.top < window.innerHeight && bounds.bottom > 0
+      );
+    };
+    const observer = new IntersectionObserver(updateVisibility);
+
+    observer.observe(footer);
+    mediaQuery.addEventListener("change", updateVisibility);
+    return () => {
+      observer.disconnect();
+      mediaQuery.removeEventListener("change", updateVisibility);
+    };
+  }, []);
+
+  if (!visible || footerVisible) return null;
 
   const radius = 18;
   const circumference = 2 * Math.PI * radius;

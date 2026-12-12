@@ -26,12 +26,8 @@ export const YEARS = ["All", "2026", "2025", "2024", "Classic (Pre-2000)"];
 export const CHANNEL_CATEGORIES = [
   "All",
   "Sports",
-  "Music",
   "News",
-  "Movies",
   "Entertainment",
-  "Documentary",
-  "Kids",
 ];
 
 export const KIDS_CATEGORIES = [

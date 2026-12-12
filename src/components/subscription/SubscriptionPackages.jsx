@@ -23,17 +23,21 @@ export default function SubscriptionPackages({ plans = [] }) {
     <div className="min-h-screen bg-[#080808] pt-24 pb-20">
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ED1C24] mb-2">
-              <Crown className="w-3.5 h-3.5" />
+          <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
+            <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-[#ED1C24]/25 bg-[#ED1C24]/[0.08] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F04A50]">
+              <Crown className="h-3.5 w-3.5" />
               Subscription Packages
             </p>
-            <h1 className="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight [text-wrap:balance]">
-              Choose Your GammaFlix Package
+            <h1 className="font-display text-3xl font-bold tracking-tight text-white [text-wrap:balance] sm:text-5xl">
+              Choose your <span className="text-[#ED1C24]">GammaFlix</span> package
             </h1>
-            <p className="text-sm sm:text-base text-[#A3A3A3] mt-3">
-              Demo package presentation with configurable pricing — no payment processing is active.
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+              Demo plans only — no payment is processed.
             </p>
+            <div
+              aria-hidden="true"
+              className="mx-auto mt-6 h-px w-14 bg-gradient-to-r from-transparent via-[#ED1C24] to-transparent"
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">

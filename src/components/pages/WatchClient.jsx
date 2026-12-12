@@ -3,10 +3,10 @@
 import { useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Info, ListVideo, Play } from "lucide-react";
+import { ArrowLeft, Info } from "lucide-react";
 import { useLibraryStore } from "@/store/useLibraryStore.js";
 import GammaVideoPlayer from "@/components/player/GammaVideoPlayer.jsx";
-import PosterArt from "@/components/ui/PosterArt.jsx";
+import AdvancedMovieCard from "@/components/movie/AdvancedMovieCard.jsx";
 
 export default function WatchClient({
   media,
@@ -60,6 +60,7 @@ export default function WatchClient({
     currentEpIdx >= 0 && currentEpIdx < seriesEpisodes.length - 1
       ? seriesEpisodes[currentEpIdx + 1]
       : null;
+  const recommendations = relatedMovies.filter((item) => item.id !== media.id);
 
   return (
     <div className="min-h-screen bg-[#080808] pt-20 pb-20">
@@ -107,83 +108,21 @@ export default function WatchClient({
           onProgressUpdate={handleProgressUpdate}
         />
 
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-8">
-            <h1 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
-              {media.title || media.name}
-            </h1>
-            <p className="text-sm text-[#A3A3A3] leading-relaxed mb-4">
-              {media.description || media.nowPlaying}
-            </p>
-            <div className="p-3.5 rounded-xl bg-[#111111] border border-white/12 text-xs text-[#A3A3A3] leading-relaxed">
-              Demo Playback Notice: Streams use public demo video reels or the offline Canvas fallback reel. Quality, subtitle tracks, Skip Intro, and DRM licensing tiers are interactive demo controls prepared for adaptive HLS/DASH integration.
-            </div>
-          </div>
-
-          <div className="lg:col-span-4">
-            <div className="rounded-2xl bg-[#111111] border border-white/12 p-4">
-              <h2 className="flex items-center gap-2 font-display font-semibold text-base text-white mb-3">
-                <ListVideo className="w-4 h-4 text-[#ED1C24]" />
-                {seriesEpisodes.length > 0 ? "Up Next in Series" : "Up Next on GammaFlix"}
-              </h2>
-
-              <div className="space-y-2.5">
-                {seriesEpisodes.length > 0
-                  ? seriesEpisodes.map((ep) => (
-                      <Link
-                        key={ep.id}
-                        href={`/watch/${ep.id}`}
-                        className={`flex items-center gap-3 p-2 rounded-xl transition-colors ${
-                          ep.id === media.id
-                            ? "bg-[#ED1C24]/18 border border-[#ED1C24]/45"
-                            : "hover:bg-white/5"
-                        }`}
-                      >
-                        <div className="w-20 aspect-video rounded-lg overflow-hidden shrink-0">
-                          <PosterArt
-                            src={parentSeries?.backdrop}
-                            title={`E${ep.episodeNumber}`}
-                            artTheme={ep.artTheme}
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-white truncate">
-                            S{ep.season}:E{ep.episodeNumber} · {ep.title}
-                          </p>
-                          <p className="text-[11px] text-[#A3A3A3] font-mono-num mt-0.5">
-                            {ep.duration}
-                          </p>
-                        </div>
-                        <Play className="w-3.5 h-3.5 text-[#ED1C24] shrink-0" />
-                      </Link>
-                    ))
-                  : relatedMovies.map((rm) => (
-                      <Link
-                        key={rm.id}
-                        href={`/watch/${rm.id}`}
-                        className="flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 transition-colors"
-                      >
-                        <div className="w-20 aspect-video rounded-lg overflow-hidden shrink-0">
-                          <PosterArt
-                            src={rm.backdrop || rm.poster}
-                            title={rm.title}
-                            artTheme={rm.artTheme}
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-white truncate">{rm.title}</p>
-                          <p className="text-[11px] text-[#A3A3A3] mt-0.5">
-                            {rm.language} · {rm.duration}
-                          </p>
-                        </div>
-                        <Play className="w-3.5 h-3.5 text-[#ED1C24] shrink-0" />
-                      </Link>
-                    ))}
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
+      {recommendations.length > 0 && (
+        <section className="relative z-10 py-3 sm:py-4">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+            <h2 className="mb-3 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+              More Like This
+            </h2>
+            <div className="gf-video-card-grid">
+              {recommendations.map((item) => (
+                <AdvancedMovieCard key={item.id} item={item} variant="standard" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

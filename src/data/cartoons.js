@@ -1,4 +1,4 @@
-import { applyFixtureArtwork, CONTENT_ARTWORK } from "./artwork.js";
+import { applyFixtureArtwork, CARTOON_ARTWORK } from "./artwork.js";
 
 const SAMPLE_CARTOON_VIDEO =
   "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
@@ -130,4 +130,4 @@ export const CARTOONS = applyFixtureArtwork([
     videoUrl: SAMPLE_CARTOON_VIDEO,
     artTheme: { primary: "#EF4444", secondary: "#FBBF24", bg: "#140E0E", motif: "orbit" },
   },
-], CONTENT_ARTWORK, 3);
+], CARTOON_ARTWORK);

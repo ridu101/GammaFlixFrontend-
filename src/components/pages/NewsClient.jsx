@@ -1,20 +1,85 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Play, Radio } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Play, Radio, X } from "lucide-react";
 import AdvancedMovieCard from "@/components/movie/AdvancedMovieCard.jsx";
 import PosterArt from "@/components/ui/PosterArt.jsx";
 import CinematicHero from "@/components/hero/CinematicHero.jsx";
 import CategoryFilterBar from "@/components/category/CategoryFilterBar.jsx";
 
-const NEWS_FILTERS = ["All", "Live Channels", "Documentaries"];
+const DEMO_NEWS_CATEGORIES = ["Bangladesh", "World", "Politics", "Business", "Sports"];
+const NEWS_FILTERS = ["All", "Live Channels", "Documentaries", ...DEMO_NEWS_CATEGORIES];
+
+const DEMO_NEWS = [
+  {
+    id: "demo-news-bangladesh",
+    category: "Bangladesh",
+    title: "Bangladesh Daily Briefing",
+    description:
+      "A demo preview of national headlines and community updates from Bangladesh.",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjXiv9j6EeiwrJuYey7fyxl_iHwhAhCPPqZ09gKeA6FGvXEJdTrZLIAXiN&s=10",
+  },
+  {
+    id: "demo-news-world",
+    category: "World",
+    title: "World News Roundup",
+    description:
+      "A sample roundup of international headlines and current events.",
+    image:
+      "https://www.tbsnews.net/sites/default/files/styles/social_share/public/images/2025/01/13/473235387_567802396250122_3281938817183638234_n.jpg",
+  },
+  {
+    id: "demo-news-politics",
+    category: "Politics",
+    title: "National Affairs Update",
+    description:
+      "A demo overview of public policy and national affairs headlines.",
+    image:
+      "https://i.ytimg.com/vi/eteUjklm-tI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCLG67hdH1MarjytIs32rlZWvHWdQ",
+  },
+  {
+    id: "demo-news-business",
+    category: "Business",
+    title: "Business & Economy Desk",
+    description:
+      "A sample update covering business, markets, and economic topics.",
+    image: "https://i.ytimg.com/vi/vUryv4EUEAw/hqdefault.jpg?v=6b10e029",
+  },
+  {
+    id: "demo-news-sports",
+    category: "Sports",
+    title: "Sports Headlines",
+    description:
+      "A demo recap of sports headlines, fixtures, and match updates.",
+    image: "https://i.ytimg.com/vi/YT2i1VZVm6Y/mqdefault.jpg",
+  },
+];
 
 export default function NewsClient({ newsChannels = [], documentaries = [] }) {
   const [filter, setFilter] = useState("All");
+  const [selectedNews, setSelectedNews] = useState(null);
   const heroItems = [...newsChannels, ...documentaries].slice(0, 4);
-  const visibleNewsChannels = filter === "Documentaries" ? [] : newsChannels;
-  const visibleDocumentaries = filter === "Live Channels" ? [] : documentaries;
+  const visibleNewsChannels =
+    filter === "All" || filter === "Live Channels" ? newsChannels : [];
+  const visibleDocumentaries =
+    filter === "All" || filter === "Documentaries" ? documentaries : [];
+  const visibleDemoNews =
+    filter === "All"
+      ? DEMO_NEWS
+      : DEMO_NEWS.filter((item) => item.category === filter);
+
+  useEffect(() => {
+    if (!selectedNews) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedNews(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedNews]);
 
   return (
     <div className="min-h-screen bg-[#080808] pb-20">
@@ -33,52 +98,88 @@ export default function NewsClient({ newsChannels = [], documentaries = [] }) {
         </div>
 
         {visibleNewsChannels.length > 0 && (
-          <section className="mb-12">
-            <h2 className="font-display font-bold text-lg text-white mb-4">
+          <section className="mb-8">
+            <h2 className="mb-4 font-display text-lg font-bold text-white">
               Live Broadcast Desks
             </h2>
-            <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+            <div className="gf-video-card-grid">
               {visibleNewsChannels.map((ch) => (
-                <div
+                <Link
                   key={ch.id}
-                  className="w-full max-w-[680px] overflow-hidden rounded-2xl border border-white/12 bg-[#111111] transition-all hover:border-[#ED1C24]/60"
+                  href={`/live-tv?channel=${encodeURIComponent(ch.id)}`}
+                  aria-label={`Watch ${ch.name} live`}
+                  className="group relative aspect-video w-full overflow-hidden rounded-xl border border-white/12 bg-[#111111] transition-colors hover:border-[#ED1C24]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1C24]"
                 >
-                  <div className="relative aspect-[2/1] sm:aspect-video">
-                    <PosterArt
-                      src={ch.backdrop || ch.poster}
-                      alt={`${ch.name} channel artwork`}
-                      title={ch.name}
-                      subtitle={ch.category}
-                      artTheme={ch.artTheme}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#ED1C24] text-white text-[10px] font-bold tracking-wider uppercase">
-                      <Radio className="w-3 h-3" />
-                      LIVE
-                    </span>
-                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/70 text-xs font-mono-num font-bold text-white border border-white/15">
-                      {ch.shortCode}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 p-3 sm:gap-4 sm:p-4">
+                  <PosterArt
+                    src={ch.backdrop || ch.poster}
+                    alt={`${ch.name} channel artwork`}
+                    title={ch.name}
+                    subtitle={ch.category}
+                    artTheme={ch.artTheme}
+                    variant="hero"
+                    sizes="(max-width: 640px) 44vw, 268px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/20 to-transparent" />
+                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-[#ED1C24] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">
+                    <Radio className="w-3 h-3" />
+                    LIVE
+                  </span>
+                  <span className="absolute right-2.5 top-2.5 rounded-md border border-white/15 bg-black/70 px-2 py-1 font-mono-num text-[10px] font-bold text-white">
+                    {ch.shortCode}
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5">
                     <div className="min-w-0">
-                      <h3 className="truncate font-display text-base font-bold text-white sm:text-lg">
+                      <h3 className="truncate font-display text-sm font-bold text-white">
                         {ch.name}
                       </h3>
-                      <p className="text-xs text-[#ED1C24] mt-0.5 truncate">{ch.nowPlaying}</p>
-                      <p className="text-[11px] text-[#A3A3A3] mt-1 font-mono-num">
-                        Next: {ch.nextProgram}
-                      </p>
+                      <p className="mt-0.5 truncate text-[10px] text-white/70">{ch.nowPlaying}</p>
                     </div>
-                    <Link
-                      href={`/live-tv?channel=${encodeURIComponent(ch.id)}`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#ED1C24] hover:bg-[#B5121B] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
-                    >
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                      Watch Live
-                    </Link>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#ED1C24] px-2.5 py-2 text-[10px] font-semibold text-white transition-colors group-hover:bg-[#B5121B]">
+                      <Play className="h-3 w-3 fill-current" />
+                      Watch
+                    </span>
                   </div>
-                </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {visibleDemoNews.length > 0 && (
+          <section className="mb-8">
+            <h2 className="mb-4 font-display text-lg font-bold text-white">
+              Latest News
+            </h2>
+            <div className="gf-video-card-grid">
+              {visibleDemoNews.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSelectedNews(item)}
+                  aria-label={`Open ${item.title} news preview`}
+                  className="group relative aspect-video w-full overflow-hidden rounded-xl border border-white/12 bg-[#111111] text-left transition-colors hover:border-[#ED1C24]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1C24]"
+                >
+                  <PosterArt
+                    src={item.image}
+                    alt={`${item.category} news`}
+                    title={item.title}
+                    subtitle={item.category}
+                    variant="hero"
+                    sizes="(max-width: 640px) 44vw, 268px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/20 to-transparent" />
+                  <span className="absolute left-2.5 top-2.5 rounded-md bg-black/70 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">
+                    {item.category}
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-2.5">
+                    <h3 className="line-clamp-1 font-display text-sm font-bold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#ED1C24]">
+                      Demo News
+                    </p>
+                  </div>
+                </button>
               ))}
             </div>
           </section>
@@ -86,10 +187,10 @@ export default function NewsClient({ newsChannels = [], documentaries = [] }) {
 
         {visibleDocumentaries.length > 0 && (
           <section>
-            <h2 className="font-display font-bold text-lg text-white mb-4">
+            <h2 className="mb-4 font-display text-lg font-bold text-white">
               Documentary &amp; Current Affairs Specials
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-5 pb-8">
+            <div className="gf-video-card-grid pb-8">
               {visibleDocumentaries.map((item) => (
                 <AdvancedMovieCard key={item.id} item={item} />
               ))}
@@ -97,12 +198,62 @@ export default function NewsClient({ newsChannels = [], documentaries = [] }) {
           </section>
         )}
 
-        {visibleNewsChannels.length === 0 && visibleDocumentaries.length === 0 && (
-          <p className="rounded-xl border border-white/10 bg-[#111111] px-4 py-8 text-center text-sm text-white/60">
-            No news content available.
-          </p>
-        )}
+        {visibleNewsChannels.length === 0 &&
+          visibleDocumentaries.length === 0 &&
+          visibleDemoNews.length === 0 && (
+            <p className="rounded-xl border border-white/10 bg-[#111111] px-4 py-8 text-center text-sm text-white/60">
+              No news content available.
+            </p>
+          )}
       </div>
+      {selectedNews && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedNews(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="news-preview-title"
+        >
+          <div
+            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#111111] shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="relative aspect-video">
+              <PosterArt
+                src={selectedNews.image}
+                alt={`${selectedNews.category} news`}
+                title={selectedNews.title}
+                subtitle={selectedNews.category}
+                variant="hero"
+                sizes="(max-width: 640px) 100vw, 672px"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-black/20" />
+              <button
+                type="button"
+                onClick={() => setSelectedNews(null)}
+                aria-label="Close news preview"
+                className="absolute right-3 top-3 z-10 rounded-lg bg-black/70 p-2 text-white transition-colors hover:bg-black"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="p-5 sm:p-6">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#ED1C24]">
+                {selectedNews.category} · Demo News
+              </p>
+              <h2
+                id="news-preview-title"
+                className="font-display text-xl font-bold text-white sm:text-2xl"
+              >
+                {selectedNews.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/65">
+                {selectedNews.description}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

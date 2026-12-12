@@ -17,7 +17,7 @@ import { useUIStore } from "@/store/useUIStore.js";
 import { getWatchHref } from "@/utils/formatters.js";
 import PosterArt from "@/components/ui/PosterArt.jsx";
 import GammaFlixLogo from "@/components/ui/GammaFlixLogo.jsx";
-import ContentCarousel from "@/components/carousel/ContentCarousel.jsx";
+import AdvancedMovieCard from "@/components/movie/AdvancedMovieCard.jsx";
 import MagneticButton from "@/components/ui/MagneticButton.jsx";
 
 export default function TitleDetailsClient({
@@ -102,8 +102,8 @@ export default function TitleDetailsClient({
           />
         </div>
 
-        <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1600px] items-center px-4 pb-10 pt-24 sm:px-6 sm:pb-12 sm:pt-28 lg:px-10 lg:pb-16 lg:pt-32 xl:px-14">
-            <div className="w-full max-w-3xl">
+        <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1600px] items-center px-4 pb-10 pt-24 sm:px-6 sm:pb-12 sm:pt-28 lg:px-8 lg:pb-16 lg:pt-32 xl:px-10">
+            <div className="w-full max-w-3xl lg:translate-y-12">
               <span className="mb-3 inline-flex items-center rounded-full border border-white/15 bg-[#080808]/65 px-2.5 py-1 shadow-[0_4px_14px_rgba(0,0,0,0.22)] backdrop-blur-md">
                 <GammaFlixLogo className="h-4 w-auto sm:h-5" />
               </span>
@@ -277,12 +277,27 @@ export default function TitleDetailsClient({
       )}
 
       {similar.length > 0 && (
-        <ContentCarousel
-          title="More Like This"
-          subtitle="Related films curated by genre and mood"
-          items={similar}
-          variant="standard"
-        />
+        <section className="relative z-10 py-3 sm:py-4">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+            <div className="mb-3">
+              <h2 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+                More Like This
+              </h2>
+              <p className="mt-0.5 text-xs text-[#A3A3A3] sm:text-sm">
+                Related films curated by genre and mood
+              </p>
+            </div>
+            <div className="gf-video-card-grid">
+              {similar.map((similarItem) => (
+                <AdvancedMovieCard
+                  key={similarItem.id}
+                  item={similarItem}
+                  variant="standard"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
       )}
     </div>
   );

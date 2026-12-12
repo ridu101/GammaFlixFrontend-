@@ -17,13 +17,38 @@ async function resolveWatchMedia(id) {
     found = await sportsService.getSportById(id);
   }
 
-  const related = await movieService.getMovies();
+  const catalog =
+    found?.type === "drama"
+      ? await dramaService.getDramas()
+      : found?.type === "cartoon"
+        ? await categoryService.getTrendingCartoons()
+        : found?.type === "sport"
+          ? await sportsService.getSportsMatches()
+          : await movieService.getMovies();
+  const genres = new Set(found?.genres || []);
+  const related = catalog.filter((item) => item.id !== found?.id);
+
+  if (related.length < 12 && found?.type !== "movie") {
+    const relatedIds = new Set(related.map((item) => item.id));
+    const movies = await movieService.getMovies();
+    related.push(
+      ...movies.filter(
+        (item) => item.id !== found?.id && !relatedIds.has(item.id)
+      )
+    );
+  }
+
+  related.sort(
+    (a, b) =>
+      (b.genres || []).filter((genre) => genres.has(genre)).length -
+      (a.genres || []).filter((genre) => genres.has(genre)).length
+  );
 
   return {
     media: found,
     parentSeries: null,
     seriesEpisodes: [],
-    relatedMovies: related.slice(0, 6),
+    relatedMovies: related.slice(0, 12),
   };
 }
 

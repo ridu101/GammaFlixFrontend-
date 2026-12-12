@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Trophy } from "lucide-react";
 import CinematicHero from "@/components/hero/CinematicHero.jsx";
 import AdvancedMovieCard from "@/components/movie/AdvancedMovieCard.jsx";
 import CategoryFilterBar from "@/components/category/CategoryFilterBar.jsx";
@@ -21,9 +20,8 @@ export default function SportsClient({ initialMatches = [] }) {
       <CinematicHero category="sports" items={initialMatches.slice(0, 4)} />
       <div className="w-full px-4 pt-8 sm:px-6 lg:px-10 xl:px-14">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-white sm:text-3xl">
-            <Trophy className="w-5 h-5 text-[#ED1C24]" />
-            Sports Channels, Matches & Highlights
+          <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
+            Matches & Highlights
           </h1>
           <CategoryFilterBar
             options={SPORT_CATEGORIES}

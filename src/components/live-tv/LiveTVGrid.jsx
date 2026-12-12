@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
   Search,
   Tv,
   UsersRound,
@@ -10,7 +12,7 @@ import {
 } from "lucide-react";
 import { liveTVService } from "@/services/liveTVService.js";
 import ChannelPlayerPanel from "@/components/live-tv/ChannelPlayerPanel.jsx";
-import PosterArt from "@/components/ui/PosterArt.jsx";
+import ChannelLogo from "@/components/live-tv/ChannelLogo.jsx";
 import CategoryFilterBar from "@/components/category/CategoryFilterBar.jsx";
 
 function ChannelChoice({ channel, selected = false, compact = false, onSelect }) {
@@ -29,8 +31,8 @@ function ChannelChoice({ channel, selected = false, compact = false, onSelect })
       }`}
     >
       <span
-        className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full border bg-[#151515] transition-all ${
-          compact ? "h-12 w-12" : "h-[72px] w-[72px] sm:h-20 sm:w-20"
+        className={`relative grid shrink-0 place-items-center rounded-full border bg-[#151515] transition-all ${
+          compact ? "h-14 w-14" : "h-24 w-24"
         } ${
           selected
             ? "border-[#ED1C24] ring-2 ring-[#ED1C24]/30"
@@ -38,16 +40,7 @@ function ChannelChoice({ channel, selected = false, compact = false, onSelect })
         }`}
         style={{ boxShadow: selected ? `0 0 24px ${accent}3A` : undefined }}
       >
-        <PosterArt
-          src={channel.backdrop || channel.poster}
-          alt={`${channel.name} channel artwork`}
-          title={channel.name}
-          artTheme={channel.artTheme}
-          variant="hero"
-        />
-        <span className="absolute inset-0 grid place-items-center bg-black/35 text-[10px] font-extrabold tracking-wide text-white sm:text-[11px]">
-          {channel.shortCode}
-        </span>
+        <ChannelLogo channel={channel} size={compact ? 56 : 96} />
         <span className="absolute right-0.5 top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#111] bg-[#FF3942]" />
       </span>
       <span className={`${compact ? "min-w-0 flex-1" : "w-full"}`}>
@@ -76,7 +69,7 @@ function ChannelChoice({ channel, selected = false, compact = false, onSelect })
 
 function ChannelList({ channels, selectedChannel, onSelect, compact = false }) {
   return (
-    <div className={compact ? "space-y-1" : "flex gap-2 overflow-x-auto gf-no-scrollbar"}>
+    <div className={compact ? "space-y-1" : "grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-10"}>
       {channels.map((channel) => (
         <ChannelChoice
           key={channel.id}
@@ -99,6 +92,7 @@ export default function LiveTVGrid({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [activeTab, setActiveTab] = useState("related");
+  const [expandedGroups, setExpandedGroups] = useState({});
   const [loadError, setLoadError] = useState("");
   const hasAppliedChannelParam = useRef(false);
 
@@ -189,8 +183,8 @@ export default function LiveTVGrid({
   }
 
   return (
-    <div className="min-h-screen bg-[#080808] px-4 pb-16 pt-24 sm:px-6 lg:px-10 lg:pb-20 lg:pt-28">
-      <div className="mx-auto max-w-[1480px]">
+    <div className="min-h-screen bg-[#080808] px-4 pb-16 pt-24 sm:px-6 lg:px-10 xl:px-14 lg:pb-20 lg:pt-28">
+      <div className="w-full">
         <header className="mb-5 flex flex-wrap items-end justify-between gap-4 lg:mb-7">
           <div>
             <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -222,7 +216,7 @@ export default function LiveTVGrid({
         </header>
 
         <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-7">
-          <div className="min-w-0 lg:col-span-8">
+          <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-8 lg:self-start">
             <ChannelPlayerPanel channel={selectedChannel} />
           </div>
 
@@ -233,10 +227,10 @@ export default function LiveTVGrid({
                 role="tab"
                 aria-selected={activeTab === "related"}
                 onClick={() => setActiveTab("related")}
-                className={`flex-1 rounded-xl px-3 py-3 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`flex-1 rounded-xl border px-3 py-3 text-xs font-bold transition-all sm:text-sm ${
                   activeTab === "related"
-                    ? "bg-[#202020] text-white"
-                    : "text-[#A3A3A3] hover:text-white"
+                    ? "border-white/20 bg-gradient-to-r from-[#B5121B] to-[#ED1C24] text-white shadow-[0_4px_14px_rgba(237,28,36,0.28),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                    : "border-transparent text-[#A3A3A3] hover:bg-white/[0.04] hover:text-white"
                 }`}
               >
                 Related Channels
@@ -246,10 +240,10 @@ export default function LiveTVGrid({
                 role="tab"
                 aria-selected={activeTab === "all"}
                 onClick={() => setActiveTab("all")}
-                className={`flex-1 rounded-xl px-3 py-3 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`flex-1 rounded-xl border px-3 py-3 text-xs font-bold transition-all sm:text-sm ${
                   activeTab === "all"
-                    ? "bg-[#202020] text-white"
-                    : "text-[#A3A3A3] hover:text-white"
+                    ? "border-white/20 bg-gradient-to-r from-[#B5121B] to-[#ED1C24] text-white shadow-[0_4px_14px_rgba(237,28,36,0.28),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                    : "border-transparent text-[#A3A3A3] hover:bg-white/[0.04] hover:text-white"
                 }`}
               >
                 All Channels
@@ -348,22 +342,51 @@ export default function LiveTVGrid({
 
           {channelGroups.length ? (
             <div className="space-y-6">
-              {channelGroups.map((group) => (
-                <section key={group.name}>
-                  <div className="mb-3 flex items-center gap-2">
-                    <span className="h-4 w-1 rounded-full bg-[#ED1C24]" aria-hidden="true" />
-                    <h3 className="font-display text-sm font-bold text-white">{group.name}</h3>
-                    <span className="text-[10px] text-[#737373]">
-                      {group.channels.length} channels
-                    </span>
-                  </div>
-                  <ChannelList
-                    channels={group.channels}
-                    selectedChannel={selectedChannel}
-                    onSelect={selectChannel}
-                  />
-                </section>
-              ))}
+              {channelGroups.map((group) => {
+                const isExpanded = Boolean(expandedGroups[group.name]);
+                const shownChannels = isExpanded
+                  ? group.channels
+                  : group.channels.slice(0, 8);
+
+                return (
+                  <section key={group.name}>
+                    <div className="mb-3 flex items-center gap-2">
+                      <span className="h-4 w-1 rounded-full bg-[#ED1C24]" aria-hidden="true" />
+                      <h3 className="font-display text-sm font-bold text-white">{group.name}</h3>
+                      <span className="text-[10px] text-[#737373]">
+                        {group.channels.length} channels
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (group.channels.length > 8) {
+                            setExpandedGroups((current) => ({
+                              ...current,
+                              [group.name]: !isExpanded,
+                            }));
+                          } else {
+                            setSelectedCategory(group.name);
+                            setActiveTab("all");
+                          }
+                        }}
+                        className="ml-auto inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-[#FF666C] transition-colors hover:bg-[#ED1C24]/10 hover:text-white"
+                      >
+                        {group.channels.length > 8 && isExpanded ? "Show less" : "View all"}
+                        {group.channels.length > 8 && isExpanded ? (
+                          <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                    <ChannelList
+                      channels={shownChannels}
+                      selectedChannel={selectedChannel}
+                      onSelect={selectChannel}
+                    />
+                  </section>
+                );
+              })}
             </div>
           ) : (
             <div className="rounded-2xl border border-white/10 bg-[#111] p-8 text-center">

@@ -19,6 +19,16 @@ export const CONTENT_ARTWORK = [
   "https://assets-prod.services.toffeelive.com/w_1080,q_75,f_webp/6VbA_p4Bpp_5Ae2CIQAN/posters/cf710591-9b89-46fd-81b5-5be4f0b77a31.png",
 ];
 
+export const CARTOON_ARTWORK = [
+  "https://img.clickviewapp.com/v2/thumbnails/kZ6egp",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPVD6VRRfeppezqsvcD16Owp0zQadqW6H7iZk2LTR89IjAdPoDVspTCzma&s=10",
+  "https://img1.hotstarext.com/image/upload/f_auto/sources/r1/cms/prod/8711/1734512318711-h",
+  "https://img1.hotstarext.com/image/upload/f_auto/sources/r1/cms/prod/2150/1739444342150-h",
+  "https://i.ytimg.com/vi/as9eOzr5r_k/maxresdefault.jpg",
+  "https://i.pinimg.com/736x/5f/6a/c8/5f6ac8f8dead26fb8767585aff32c013.jpg",
+  "https://occ-0-2219-2218.1.nflxso.net/dnm/api/v6/MgXQGyNr1xbI8tJSYiMWv5kXg5g/AAAABS3vBRNgRS3fpSeyNjI1bl_UedInZ9ukB2-GZCZ61Uh5jcr8GBx9B2OBTxAl9r2c43a48jKiBpPWz_9mJ7vWraou0LjGufo6UBEwl7k42JTYehIlroPBO9aJSg.jpg?r=262",
+];
+
 export const SPORTS_ARTWORK = [
   "https://assets-prod.services.toffeelive.com/w_1080,q_75,f_webp/PIQ9VqABJIOHmUelVgb9/posters/6e862fa8-4492-4d0d-bc34-7ce01b78394c.png",
   "https://assets-prod.services.toffeelive.com/w_1080,q_75,f_webp/1R-VB6IBFi5IK0UvaOac/posters/b27165cd-8ccf-4cb6-ab22-8cd003136730.png",

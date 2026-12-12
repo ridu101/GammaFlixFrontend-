@@ -15,6 +15,7 @@ import {
   Menu,
   Radio,
   Search,
+  Trophy,
   User,
   X,
 } from "lucide-react";
@@ -29,7 +30,7 @@ const MOBILE_BAR_ITEMS = [
   { label: "Dramas", path: ROUTES.DRAMAS, Icon: Clapperboard },
   { label: "Live TV", path: ROUTES.LIVE_TV, Icon: Radio, featured: true },
   { label: "Movies", path: ROUTES.MOVIES, Icon: Film },
-  { label: "Profile", path: ROUTES.PROFILE, Icon: User },
+  { label: "Sports", path: ROUTES.SPORTS, Icon: Trophy },
 ];
 
 export default function Navbar() {
@@ -91,7 +92,7 @@ export default function Navbar() {
             : "gf-navbar-glass--scrolled"
         }`}
       >
-        <div className="relative z-10 flex h-full w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="relative z-10 flex h-full w-full items-center justify-between gap-4 px-3 sm:px-4 lg:px-3 xl:px-5 2xl:px-6">
           {/* GammaFlix Brand Logo */}
           <Link
             href={ROUTES.HOME}
@@ -103,7 +104,7 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden lg:flex items-center gap-0.5 xl:gap-1"
+            className="hidden xl:flex items-center gap-0.5 xl:gap-1"
             aria-label="Primary Navigation"
           >
             {PRIMARY_NAV_ITEMS.map((item) => {
@@ -221,7 +222,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={openSignInModal}
-                className="hidden lg:inline-flex px-4 sm:px-5 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/30 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_3px_12px_rgba(0,0,0,0.2)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_4px_14px_rgba(0,0,0,0.26)] transition-all"
+                className="hidden xl:inline-flex px-4 sm:px-5 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/30 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_3px_12px_rgba(0,0,0,0.2)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_4px_14px_rgba(0,0,0,0.26)] transition-all"
               >
                 Sign In
               </button>
@@ -231,7 +232,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden rounded-full border border-white/12 bg-white/[0.035] p-2 text-white/90 backdrop-blur-md transition-colors hover:border-[#ED1C24]/35 hover:bg-[#ED1C24]/10 hover:text-white"
+              className="xl:hidden rounded-full border border-white/12 bg-white/[0.035] p-2 text-white/90 backdrop-blur-md transition-colors hover:border-[#ED1C24]/35 hover:bg-[#ED1C24]/10 hover:text-white"
               aria-label="Open navigation menu"
             >
               <Menu className="w-5 h-5" />
@@ -247,7 +248,7 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] lg:hidden"
+            className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] xl:hidden"
             onClick={() => setMobileMenuOpen(false)}
           >
             <motion.aside
@@ -325,57 +326,39 @@ export default function Navbar() {
 
       {/* Mobile Compact Bottom Navigation Bar */}
       <nav
-        className="gf-navbar-glass lg:hidden fixed inset-x-0 bottom-0 z-30 h-[calc(4rem+env(safe-area-inset-bottom))] max-w-none rounded-none border-x-0 border-b-0 px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_28px_rgba(0,0,0,0.42)]"
+        className="fixed bottom-[calc(env(safe-area-inset-bottom)+0.65rem)] left-1/2 z-30 h-14 w-[calc(100%-1.5rem)] max-w-[440px] -translate-x-1/2 rounded-xl border border-white/12 bg-[#0B0B0B]/95 px-2 shadow-[0_8px_24px_rgba(0,0,0,0.42)] backdrop-blur-xl lg:hidden"
         aria-label="Mobile Bottom Navigation"
       >
-        <div className="relative z-10 flex h-full items-center">
-        {MOBILE_BAR_ITEMS.map(({ label, path, Icon, featured }) => {
-          const active = path === ROUTES.HOME
-            ? pathname === path
-            : pathname.startsWith(path);
-          return (
-            <Link
-              key={path}
-              href={path}
-              aria-label={label}
-              aria-current={active ? "page" : undefined}
-              className={`relative flex h-full flex-1 flex-col items-center justify-center gap-1 text-[9px] font-medium transition-colors ${
-                featured
-                  ? "text-white"
-                  : active
-                    ? "font-extrabold text-white"
-                    : "text-white/60 hover:text-white"
-              }`}
-            >
-              {featured ? (
-                <span
-                  className="absolute top-[-9px] grid h-[52px] w-[52px] place-items-center rounded-2xl border border-white/40 bg-gradient-to-br from-[#FF747A] via-[#ED1C24] to-[#A70E17] text-white shadow-[0_0_0_3px_rgba(237,28,36,0.12),0_7px_20px_rgba(237,28,36,0.5)]"
-                >
-                  <span className="absolute inset-x-2 top-1 h-3 rounded-full bg-white/25 blur-sm" />
-                  <Icon className="relative z-10 h-5 w-5 drop-shadow-[0_1px_3px_rgba(255,255,255,0.65)]" />
-                </span>
-              ) : (
-                <Icon
-                  className={`h-[18px] w-[18px] transition-all ${
-                    active ? "scale-110 text-[#FF555C] drop-shadow-[0_0_8px_rgba(237,28,36,0.7)]" : ""
-                  }`}
-                  strokeWidth={active ? 2.75 : 1.8}
-                />
-              )}
-              <span
-                className={
-                  featured
-                    ? "absolute bottom-1 font-bold"
-                    : active
-                      ? "font-extrabold"
-                      : ""
-                }
+        <div className="flex h-full items-center">
+          {MOBILE_BAR_ITEMS.map(({ label, path, Icon, featured }) => {
+            const active =
+              path === ROUTES.HOME
+                ? pathname === path
+                : pathname.startsWith(path);
+
+            return (
+              <Link
+                key={path}
+                href={path}
+                aria-label={label}
+                aria-current={active ? "page" : undefined}
+                className="flex h-full flex-1 items-center justify-center"
               >
-                {label}
-              </span>
-            </Link>
-          );
-        })}
+                <span
+                  className={`relative flex h-10 w-12 items-center justify-center rounded-lg transition-colors duration-200 ${
+                    active
+                      ? "text-[#ED1C24]"
+                      : featured
+                        ? "text-[#ED1C24]/85"
+                        : "text-white/65 hover:text-white"
+                  }`}
+                >
+                  <Icon className="h-5 w-5" strokeWidth={active || featured ? 2.25 : 2} />
+                  <span className="sr-only">{label}</span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </nav>
     </>

@@ -18,14 +18,14 @@
   html {
     background-color: var(--gf-bg);
     color: var(--gf-white);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--gf-bg);
     color: var(--gf-white);
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -267,7 +267,7 @@
 .gf-navbar-glass {
   isolation: isolate;
   background-color: rgba(12, 8, 9, 0.46);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(237, 28, 36, 0.7);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 10px 28px -24px rgba(0, 0, 0, 0.8);
@@ -276,16 +276,35 @@
 }
 
 .gf-navbar-shell {
-  width: clamp(0px, calc(100% - 1.5rem), 1480px);
+  width: calc(100% - 2rem);
   margin-top: 12px;
+  border: none;
   border-radius: 0.5rem;
   transition:
     background-color 320ms ease,
     box-shadow 320ms ease;
 }
 
+@media (min-width: 640px) {
+  .gf-navbar-shell {
+    width: calc(100% - 3rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .gf-navbar-shell {
+    width: calc(100% - 5rem);
+  }
+}
+
+@media (min-width: 1280px) {
+  .gf-navbar-shell {
+    width: calc(100% - 7rem);
+  }
+}
+
 .gf-navbar-glass--hero {
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: none;
   background-color: rgba(8, 8, 8, 0.42);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
@@ -334,6 +353,31 @@
 }
 .gf-no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.gf-video-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .gf-video-card-grid {
+    grid-template-columns: repeat(auto-fill, 280px);
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .gf-video-card-grid {
+    grid-template-columns: repeat(auto-fill, 280px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .gf-video-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(268px, 268px));
+  }
 }
 
 .gf-live-player:fullscreen {

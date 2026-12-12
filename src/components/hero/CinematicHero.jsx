@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/animations/gsapConfig.js";
 import { getWatchHref } from "@/utils/formatters.js";
 import PosterArt from "@/components/ui/PosterArt.jsx";
@@ -194,19 +194,11 @@ export default function CinematicHero({ items = [], category = "home" }) {
 
   if (!featured) return null;
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % slides.length);
-  };
-
   return (
     <section
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="group relative isolate mt-0 h-[88svh] min-h-[620px] max-h-[900px] w-full overflow-hidden bg-[#080808] sm:h-[92svh] sm:min-h-[680px] lg:h-[100svh] lg:min-h-[700px] lg:max-h-[1000px]"
+      className="group relative isolate mt-0 h-[72svh] min-h-[500px] max-h-[780px] w-full overflow-hidden bg-[#080808] sm:h-[76svh] sm:min-h-[540px] lg:h-[78svh] lg:min-h-[560px] lg:max-h-[820px]"
       aria-label={HERO_LABELS[category] || "Featured GammaFlix Content"}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -283,25 +275,10 @@ export default function CinematicHero({ items = [], category = "home" }) {
 
       {slides.length > 1 && (
         <>
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous featured title"
-            className="pointer-events-none absolute left-2 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/35 text-white opacity-0 backdrop-blur-md transition-all duration-200 hover:border-[#ED1C24] hover:bg-[#ED1C24] group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:left-4 sm:h-11 sm:w-11"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next featured title"
-            className="pointer-events-none absolute right-2 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/35 text-white opacity-0 backdrop-blur-md transition-all duration-200 hover:border-[#ED1C24] hover:bg-[#ED1C24] group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:right-4 sm:h-11 sm:w-11"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-
           <div
-            className="absolute bottom-5 right-5 z-20 flex items-center gap-2 sm:right-8"
+            className={`absolute bottom-5 right-5 z-20 flex items-center gap-1.5 sm:right-8 ${
+              category === "live-tv" ? "" : "lg:bottom-[calc(15%_-_14px)] lg:right-[8%]"
+            }`}
             role="tablist"
             aria-label="Featured titles"
           >
@@ -313,14 +290,50 @@ export default function CinematicHero({ items = [], category = "home" }) {
                 aria-selected={index === activeIndex}
                 aria-label={`Show ${slide.title}`}
                 onClick={() => setActiveIndex(index)}
-                className={`h-2 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-all duration-300 ${
                   index === activeIndex
-                    ? "w-6 bg-[#ED1C24]"
-                    : "w-2 bg-white/55 hover:bg-white"
+                    ? "w-5 bg-[#ED1C24] shadow-[0_0_10px_rgba(237,28,36,0.65)]"
+                    : "w-1.5 bg-white/55 hover:bg-white"
                 }`}
               />
             ))}
           </div>
+
+          {category !== "live-tv" && (
+            <div className="absolute bottom-[15%] right-[8%] z-20 hidden max-w-[54%] items-center gap-2 lg:flex">
+              <div
+                className="flex min-w-0 items-center gap-2 overflow-hidden"
+                role="tablist"
+                aria-label="Featured title previews"
+              >
+                {slides.map((slide, index) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === activeIndex}
+                    aria-label={`Show ${slide.title}`}
+                    onClick={() => setActiveIndex(index)}
+                    className={`relative h-[72px] w-[126px] shrink-0 overflow-hidden rounded-lg border transition-all duration-200 xl:h-[84px] xl:w-[150px] ${
+                      index === activeIndex
+                        ? "border-white ring-2 ring-white/70 shadow-[0_0_16px_rgba(255,255,255,0.3)]"
+                        : "border-white/25 opacity-75 hover:border-white/70 hover:opacity-100"
+                    }`}
+                  >
+                    <PosterArt
+                      src={slide.backdrop || slide.item.poster}
+                      alt=""
+                      title={slide.title}
+                      artTheme={slide.artTheme}
+                      variant="hero"
+                      sizes="(min-width: 1280px) 150px, 126px"
+                      className="absolute inset-0"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </>
       )}
     </section>
