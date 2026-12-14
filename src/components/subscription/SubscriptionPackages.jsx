@@ -31,9 +31,7 @@ export default function SubscriptionPackages({ plans = [] }) {
             <h1 className="font-display text-3xl font-bold tracking-tight text-white [text-wrap:balance] sm:text-5xl">
               Choose your <span className="text-[#ED1C24]">GammaFlix</span> package
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
-              Demo plans only — no payment is processed.
-            </p>
+           
             <div
               aria-hidden="true"
               className="mx-auto mt-6 h-px w-14 bg-gradient-to-r from-transparent via-[#ED1C24] to-transparent"

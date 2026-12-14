@@ -36,7 +36,7 @@ export default function SeriesClient({ initialSeries = [], latestEpisodes = [] }
         </div>
 
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-5 mb-14">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-5 pb-8">
             {filtered.map((item) => (
               <AdvancedMovieCard key={item.id} item={item} variant="original" />
             ))}

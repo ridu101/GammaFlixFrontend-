@@ -95,6 +95,7 @@ export default function LiveTVGrid({
   const [expandedGroups, setExpandedGroups] = useState({});
   const [loadError, setLoadError] = useState("");
   const hasAppliedChannelParam = useRef(false);
+  const playerRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -180,6 +181,7 @@ export default function LiveTVGrid({
 
   function selectChannel(channel) {
     setSelectedChannel(channel);
+    playerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
@@ -216,7 +218,10 @@ export default function LiveTVGrid({
         </header>
 
         <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-7">
-          <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-8 lg:self-start">
+          <div
+            ref={playerRef}
+            className="min-w-0 scroll-mt-24 lg:sticky lg:top-24 lg:col-span-8 lg:self-start"
+          >
             <ChannelPlayerPanel channel={selectedChannel} />
           </div>
 
