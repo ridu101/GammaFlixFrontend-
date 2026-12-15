@@ -48,9 +48,6 @@ export default function AccountOverview() {
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
               My Account
             </h1>
-            <p className="text-sm text-[#A3A3A3] mt-1">
-              Basic viewer information, sign-in status, and demo membership details.
-            </p>
           </div>
 
           {/* Sign-In Status Card */}

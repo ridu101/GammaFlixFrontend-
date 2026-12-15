@@ -34,7 +34,6 @@ const MOBILE_BAR_ITEMS = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
   const pathname = usePathname();
@@ -50,17 +49,6 @@ export default function Navbar() {
   const addToast = useUIStore((s) => s.addToast);
 
   const profileRef = useRef(null);
-  const hasCinematicHero =
-    pathname === ROUTES.HOME || PRIMARY_NAV_ITEMS.some((item) => pathname === item.path);
-  const isFloatingNavbar = hasCinematicHero && !scrolled;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   useEffect(() => {
     setMobileMenuOpen(false);
     setProfileMenuOpen(false);
@@ -86,11 +74,7 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`gf-navbar-glass gf-navbar-shell fixed left-1/2 top-0 z-40 h-16 -translate-x-1/2 lg:h-[68px] ${
-          isFloatingNavbar
-            ? "gf-navbar-glass--hero"
-            : "gf-navbar-glass--scrolled"
-        }`}
+        className="gf-navbar-glass gf-navbar-glass--hero gf-navbar-shell fixed left-1/2 top-0 z-40 h-16 -translate-x-1/2 lg:h-[68px]"
       >
         <div className="relative z-10 flex h-full w-full items-center justify-between gap-4 px-3 sm:px-4 lg:px-3 xl:px-5 2xl:px-6">
           {/* GammaFlix Brand Logo */}

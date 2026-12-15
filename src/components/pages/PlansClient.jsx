@@ -27,9 +27,6 @@ export default function PlansClient({ plans = [] }) {
           <h1 className="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight [text-wrap:balance]">
             Choose Your GammaFlix Plan
           </h1>
-          <p className="text-sm sm:text-base text-[#A3A3A3] mt-3">
-            Clearly labeled demo subscription selection — no real payment or billing is processed.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">

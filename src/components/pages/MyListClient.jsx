@@ -27,9 +27,6 @@ export default function MyListClient({ catalog = [] }) {
           <div>
             <p className="text-xs font-semibold text-[#ED1C24] mb-1.5">Saved Watchlist</p>
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-white">My List</h1>
-            <p className="text-sm text-[#A3A3A3] mt-1">
-              Movies and series saved locally for quick streaming.
-            </p>
           </div>
 
           <div className="flex items-center gap-2 p-1 rounded-xl bg-[#111111] border border-white/12">
@@ -55,7 +52,7 @@ export default function MyListClient({ catalog = [] }) {
         </div>
 
         {savedItems.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-5 pb-8">
+          <div className="gf-video-card-grid pb-8">
             {savedItems.map((item) => (
               <div key={item.id} className="space-y-2">
                 <AdvancedMovieCard item={item} variant="standard" />

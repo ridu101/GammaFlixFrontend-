@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Play, Radio, X } from "lucide-react";
+import { X } from "lucide-react";
 import AdvancedMovieCard from "@/components/movie/AdvancedMovieCard.jsx";
 import PosterArt from "@/components/ui/PosterArt.jsx";
+import ChannelLogo from "@/components/live-tv/ChannelLogo.jsx";
 import CinematicHero from "@/components/hero/CinematicHero.jsx";
 import CategoryFilterBar from "@/components/category/CategoryFilterBar.jsx";
 
@@ -102,43 +103,20 @@ export default function NewsClient({ newsChannels = [], documentaries = [] }) {
             <h2 className="mb-4 font-display text-lg font-bold text-white">
               Live Broadcast Desks
             </h2>
-            <div className="gf-video-card-grid">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-8">
               {visibleNewsChannels.map((ch) => (
                 <Link
                   key={ch.id}
                   href={`/live-tv?channel=${encodeURIComponent(ch.id)}`}
                   aria-label={`Watch ${ch.name} live`}
-                  className="group relative aspect-video w-full overflow-hidden rounded-xl border border-white/12 bg-[#111111] transition-colors hover:border-[#ED1C24]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1C24]"
+                  className="group flex min-w-0 flex-col items-center justify-start rounded-2xl text-center transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1C24]"
                 >
-                  <PosterArt
-                    src={ch.backdrop || ch.poster}
-                    alt={`${ch.name} channel artwork`}
-                    title={ch.name}
-                    subtitle={ch.category}
-                    artTheme={ch.artTheme}
-                    variant="hero"
-                    sizes="(max-width: 640px) 44vw, 268px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/20 to-transparent" />
-                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-[#ED1C24] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">
-                    <Radio className="w-3 h-3" />
-                    LIVE
+                  <span className="relative grid h-24 w-24 place-items-center rounded-full bg-transparent transition-all duration-200 group-hover:scale-105 group-hover:shadow-[0_8px_24px_rgba(237,28,36,0.22)] sm:h-28 sm:w-28">
+                    <ChannelLogo channel={ch} size={112} />
                   </span>
-                  <span className="absolute right-2.5 top-2.5 rounded-md border border-white/15 bg-black/70 px-2 py-1 font-mono-num text-[10px] font-bold text-white">
-                    {ch.shortCode}
-                  </span>
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5">
-                    <div className="min-w-0">
-                      <h3 className="truncate font-display text-sm font-bold text-white">
-                        {ch.name}
-                      </h3>
-                      <p className="mt-0.5 truncate text-[10px] text-white/70">{ch.nowPlaying}</p>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#ED1C24] px-2.5 py-2 text-[10px] font-semibold text-white transition-colors group-hover:bg-[#B5121B]">
-                      <Play className="h-3 w-3 fill-current" />
-                      Watch
-                    </span>
-                  </div>
+                  <h3 className="mt-2 max-w-full truncate font-display text-xs font-bold text-white sm:text-sm">
+                    {ch.name}
+                  </h3>
                 </Link>
               ))}
             </div>
@@ -163,7 +141,6 @@ export default function NewsClient({ newsChannels = [], documentaries = [] }) {
                     src={item.image}
                     alt={`${item.category} news`}
                     title={item.title}
-                    subtitle={item.category}
                     variant="hero"
                     sizes="(max-width: 640px) 44vw, 268px"
                   />
@@ -223,7 +200,6 @@ export default function NewsClient({ newsChannels = [], documentaries = [] }) {
                 src={selectedNews.image}
                 alt={`${selectedNews.category} news`}
                 title={selectedNews.title}
-                subtitle={selectedNews.category}
                 variant="hero"
                 sizes="(max-width: 640px) 100vw, 672px"
               />

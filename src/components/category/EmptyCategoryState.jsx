@@ -10,7 +10,6 @@ const CATEGORY_ICONS = {
 
 export default function EmptyCategoryState({
   title,
-  subtitle = "",
   categoryKey = "series",
   description = "Content Not Available",
   actionHref = "",
@@ -28,9 +27,6 @@ export default function EmptyCategoryState({
               <h2 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
                 {title}
               </h2>
-              {subtitle && (
-                <p className="text-xs sm:text-sm text-[#A3A3A3] mt-0.5">{subtitle}</p>
-              )}
             </div>
           </div>
         )}

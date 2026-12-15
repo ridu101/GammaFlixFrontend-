@@ -84,7 +84,6 @@ const CHANNELS_WITH_PROGRAMS = CHANNEL_FIXTURES.map(
       shortCode,
       category,
       isLive: true,
-      isDemoChannel: true,
       isPremium: PREMIUM_CHANNEL_IDS.has(id),
       nowPlaying,
       nextProgram: `${nextProgram} · ${nextHour}:00`,

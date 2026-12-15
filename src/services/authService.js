@@ -36,53 +36,90 @@ export function normalizeBDPhoneNumber(rawInput) {
 export const authService = {
   async sendOtp(phoneNumber) {
     const parsed = normalizeBDPhoneNumber(phoneNumber);
-    return apiRequest(API_CONFIG.ENDPOINTS.AUTH_SEND_OTP, {
+    if (!parsed.valid) {
+      return {
+        data: null,
+        error: "Enter a valid Bangladesh number (e.g. 017XXXXXXXX)",
+      };
+    }
+
+    const deviceId = window.localStorage.getItem("gammaflix-device-id") ||
+      (window.crypto?.randomUUID?.() || `gf-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    window.localStorage.setItem("gammaflix-device-id", deviceId);
+
+    const res = await apiRequest(API_CONFIG.ENDPOINTS.AUTH_LOGIN, {
       method: "POST",
-      body: { phone: parsed.normalized || phoneNumber },
-      mockHandler: () => {
-        if (!parsed.valid) {
-          throw new Error("Enter a valid Bangladesh number (e.g. 017XXXXXXXX).");
-        }
-        return {
-          phone: parsed.normalized,
-          localPhone: parsed.local,
-          otpSent: true,
-          demoMode: true,
-          demoOtpHint: DEMO_TEST_OTP,
-        };
+      body: {
+        phone: parsed.local,
+        device_id: deviceId,
+        device_name: "GammaFlix Web",
+        ip_address: "127.0.0.1",
+        longitude: "0",
+        latitude: "0",
       },
     });
+    if (res.error) return res;
+
+    const loginData = res.data?.data || res.data;
+    const token = loginData?.access_token || "";
+    if (token) {
+      window.localStorage.setItem("gammaflix-pending-auth-token", token);
+    }
+    return {
+      data: {
+        phone: parsed.normalized,
+        localPhone: parsed.local,
+        otpSent: loginData?.is_verified === false,
+        isVerified: loginData?.is_verified === true,
+        token,
+      },
+      error: null,
+    };
   },
 
   async verifyOtp(phoneNumber, otp) {
     const parsed = normalizeBDPhoneNumber(phoneNumber);
     const cleanOtp = String(otp || "").trim();
+    if (!parsed.valid) return { data: null, error: "Invalid Bangladesh phone number." };
+    if (!/^\d{6}$/.test(cleanOtp)) return { data: null, error: "Enter a 6-digit OTP." };
 
-    return apiRequest(API_CONFIG.ENDPOINTS.AUTH_VERIFY_OTP, {
-      method: "POST",
-      body: { phone: parsed.normalized || phoneNumber, otp: cleanOtp },
-      mockHandler: () => {
-        if (!parsed.valid) {
-          throw new Error("Invalid Bangladesh phone number.");
-        }
-        if (cleanOtp !== DEMO_TEST_OTP) {
-          throw new Error(`Invalid OTP. Use demo code ${DEMO_TEST_OTP} to sign in.`);
-        }
-        return {
-          user: {
-            id: `gf-user-${parsed.local.slice(-4)}`,
-            name: "GammaFlix Member",
-            phone: parsed.normalized,
-            localPhone: parsed.local,
-            status: "Active (Demo)",
-            membership: "Free Tier",
-            avatarInitials: "GF",
-            avatarAccent: "#ED1C24",
-          },
-          token: "demo-session-token",
-        };
+    const pendingToken = window.localStorage.getItem("gammaflix-pending-auth-token");
+    if (!pendingToken) return { data: null, error: "OTP login session expired. Request a new code." };
+
+    const res = await apiRequest(API_CONFIG.ENDPOINTS.AUTH_VERIFY_OTP, {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${pendingToken}` },
+      body: {
+        otp: Number(cleanOtp),
+        device_id: window.localStorage.getItem("gammaflix-device-id"),
+        device_name: "GammaFlix Web",
       },
     });
+    if (res.error) return res;
+
+    const verifyData = res.data?.data || res.data;
+    const token =
+      verifyData?.access_token ||
+      verifyData?.token ||
+      pendingToken;
+    if (token) window.localStorage.setItem("gammaflix-pending-auth-token", "");
+
+    return {
+      data: {
+        user: {
+          id: verifyData?.id || `gf-user-${parsed.local.slice(-4)}`,
+          name: verifyData?.name || "GammaFlix Member",
+          phone: parsed.normalized,
+          localPhone: parsed.local,
+          status: "Active",
+          membership: verifyData?.subscription_name || "Member",
+          avatarInitials: "GF",
+          avatarAccent: "#ED1C24",
+        },
+        token,
+      },
+      error: null,
+    };
   },
 
   async logout() {

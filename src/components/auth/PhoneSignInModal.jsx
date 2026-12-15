@@ -74,8 +74,32 @@ export default function PhoneSignInModal() {
     const res = await authService.sendOtp(phoneInput);
     setSubmitting(false);
 
-    if (res.error || !res.data?.otpSent) {
-      setError(res.error || "Unable to send verification code.");
+    if (res.error) {
+      setError(res.error);
+      return;
+    }
+
+    if (res.data?.isVerified) {
+      loginWithOtp(
+        {
+          id: `gf-user-${res.data.localPhone?.slice(-4) || "member"}`,
+          name: "GammaFlix Member",
+          phone: res.data.phone,
+          localPhone: res.data.localPhone,
+          status: "Active",
+          membership: "Member",
+          avatarInitials: "GF",
+          avatarAccent: "#ED1C24",
+        },
+        res.data.token
+      );
+      addToast("Signed in successfully", "success");
+      closeModal();
+      return;
+    }
+
+    if (!res.data?.otpSent) {
+      setError("Unable to send verification code.");
       return;
     }
 
@@ -139,7 +163,7 @@ export default function PhoneSignInModal() {
     }
 
     loginWithOtp(res.data.user, res.data.token);
-    addToast(`Signed in as ${res.data.user.phone} (Demo)`, "success");
+    addToast(`Signed in as ${res.data.user.phone}`, "success");
     closeModal();
   };
 

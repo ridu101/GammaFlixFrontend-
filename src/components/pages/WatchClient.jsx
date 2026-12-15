@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Info } from "lucide-react";
 import { useLibraryStore } from "@/store/useLibraryStore.js";
 import GammaVideoPlayer from "@/components/player/GammaVideoPlayer.jsx";
 import AdvancedMovieCard from "@/components/movie/AdvancedMovieCard.jsx";
+import { watchService } from "@/services/watchService.js";
 
 export default function WatchClient({
   media,
@@ -20,6 +21,35 @@ export default function WatchClient({
   const upsertWatchProgress = useLibraryStore((s) => s.upsertWatchProgress);
   const playerPrefs = useLibraryStore((s) => s.playerPrefs);
   const updatePlayerPrefs = useLibraryStore((s) => s.updatePlayerPrefs);
+  const [streamUrl, setStreamUrl] = useState("");
+  const [streamError, setStreamError] = useState("");
+  const [streamLoading, setStreamLoading] = useState(Boolean(media));
+
+  useEffect(() => {
+    if (!media) return undefined;
+    let active = true;
+    setStreamUrl("");
+    setStreamError("");
+    setStreamLoading(true);
+
+    watchService
+      .getVideo(media)
+      .then((result) => {
+        if (!active) return;
+        setStreamUrl(result.streamUrl);
+        setStreamError(result.error);
+        setStreamLoading(false);
+      })
+      .catch((error) => {
+        if (!active) return;
+        setStreamError(error?.message || "The watch API request failed.");
+        setStreamLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [media?.id, media?.slug]);
 
   const savedEntry = watchHistory.find(
     (item) => item.id === (parentSeries?.id || media?.id)
@@ -88,11 +118,8 @@ export default function WatchClient({
 
         <GammaVideoPlayer
           title={media.title || media.name}
-          subtitle={
-            media.nowPlaying ||
-            (media.artist ? `${media.artist} · ${media.genre}` : media.genres?.join(" · "))
-          }
-          videoUrl={media.videoUrl}
+          videoUrl={streamUrl}
+          externalError={streamLoading ? "" : streamError}
           poster={media.backdrop || media.poster}
           initialProgressSeconds={savedEntry?.progressSeconds || 0}
           skipIntroStart={media.skipIntroStart || 8}

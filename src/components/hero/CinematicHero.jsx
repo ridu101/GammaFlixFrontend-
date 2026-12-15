@@ -176,7 +176,7 @@ function toHeroSlide(item, category, index) {
 export default function CinematicHero({ items = [], category = "home" }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const slides = items.map((item, index) => toHeroSlide(item, category, index));
+  const slides = items.slice(0, 3).map((item, index) => toHeroSlide(item, category, index));
   const featured = slides[activeIndex] || slides[0];
 
   useEffect(() => {
@@ -188,7 +188,7 @@ export default function CinematicHero({ items = [], category = "home" }) {
     if (slides.length <= 1 || paused || prefersReducedMotion()) return;
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 7000);
+    }, 4000);
     return () => clearInterval(interval);
   }, [slides.length, paused]);
 
@@ -198,22 +198,22 @@ export default function CinematicHero({ items = [], category = "home" }) {
     <section
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="group relative isolate mt-0 h-[72svh] min-h-[500px] max-h-[780px] w-full overflow-hidden bg-[#080808] sm:h-[76svh] sm:min-h-[540px] lg:h-[78svh] lg:min-h-[560px] lg:max-h-[820px]"
+      className="group relative isolate mt-0 h-[78svh] min-h-[560px] max-h-[820px] w-full overflow-hidden bg-[#080808] sm:h-[78svh] sm:min-h-[560px] lg:h-[78svh] lg:min-h-[560px] lg:max-h-[820px]"
       aria-label={HERO_LABELS[category] || "Featured GammaFlix Content"}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={`background-${category}-${featured.id}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.65, ease: "easeInOut" }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -18 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
           <PosterArt
             src={featured.backdrop}
-            alt={`${featured.title} promotional artwork`}
-            title={featured.title}
+            alt=""
+            title=""
             artTheme={featured.artTheme}
             variant="hero"
             sizes="100vw"
@@ -223,19 +223,7 @@ export default function CinematicHero({ items = [], category = "home" }) {
       </AnimatePresence>
 
       <div
-        className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[78%] bg-black/10 backdrop-blur-none lg:backdrop-blur-lg [mask-image:linear-gradient(to_right,#000_0%,#000_58%,transparent_100%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(90deg,rgba(8,8,8,0.9)_0%,rgba(8,8,8,0.54)_25%,rgba(8,8,8,0.16)_52%,transparent_74%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#080808]/60 via-transparent to-[#080808]/10"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_78%_48%,rgba(237,28,36,0.12),transparent_44%)]"
+        className="gf-hero-bottom-fade pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[280px] backdrop-blur-[6px] sm:h-[300px] sm:backdrop-blur-[8px] lg:h-[320px] lg:backdrop-blur-[10px]"
         aria-hidden="true"
       />
 
@@ -247,21 +235,15 @@ export default function CinematicHero({ items = [], category = "home" }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="absolute bottom-12 left-7 right-7 p-4 sm:bottom-14 sm:left-12 sm:right-12 sm:p-6 lg:relative lg:top-1/4 lg:col-span-7 lg:max-w-[660px] lg:p-0"
+            className="absolute bottom-12 left-1/2 flex w-[calc(100%-2rem)] -translate-x-1/2 flex-col items-center justify-center gap-3 p-4 sm:bottom-14 sm:w-[520px] sm:p-6 lg:bottom-[12%] lg:w-[620px] lg:p-0"
           >
-            <div className="mb-3">
-              <span className="inline-flex items-center rounded-full border border-white/15 bg-[#080808]/65 px-2.5 py-1 shadow-[0_4px_14px_rgba(0,0,0,0.22)] backdrop-blur-md">
-                <GammaFlixLogo className="h-4 w-auto shrink-0 sm:h-5" />
-              </span>
-            </div>
-
-            <h1 className="mb-4 line-clamp-2 max-w-2xl font-display text-2xl font-bold leading-[1.05] tracking-tight text-white [text-wrap:balance] sm:text-4xl lg:text-5xl">
-              {featured.title}
-            </h1>
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-black/30 px-2.5 py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.22)]">
+              <GammaFlixLogo className="h-4 w-auto shrink-0 sm:h-5" />
+            </span>
 
             <Link
               href={featured.href}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-gradient-to-r from-[#B5121B] to-[#ED1C24] px-5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_6px_20px_rgba(237,28,36,0.3)] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(237,28,36,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] sm:text-sm"
+              className="inline-flex min-w-[160px] items-center justify-center gap-2 rounded-lg border border-white/20 bg-gradient-to-r from-[#B5121B] to-[#ED1C24] px-5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_6px_20px_rgba(237,28,36,0.3)] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(237,28,36,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] sm:min-w-[190px] sm:px-7 sm:text-sm"
             >
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_2px_6px_rgba(0,0,0,0.2)]">
                 <Play className="ml-0.5 h-3.5 w-3.5 fill-current text-[#ED1C24]" />
@@ -323,7 +305,7 @@ export default function CinematicHero({ items = [], category = "home" }) {
                     <PosterArt
                       src={slide.backdrop || slide.item.poster}
                       alt=""
-                      title={slide.title}
+                      title=""
                       artTheme={slide.artTheme}
                       variant="hero"
                       sizes="(min-width: 1280px) 150px, 126px"

@@ -59,9 +59,6 @@ export default function RegisterClient() {
           <h1 className="font-display font-bold text-2xl sm:text-3xl text-white">
             Create Account
           </h1>
-          <p className="text-xs sm:text-sm text-[#A3A3A3] mt-1">
-            Frontend demo registration — no real payment or server credentials required.
-          </p>
         </div>
 
         {error && (

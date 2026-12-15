@@ -7,6 +7,14 @@ export const metadata = {
 };
 
 export default async function SportsPage() {
-  const matches = await sportsService.getSportsMatches();
-  return <SportsClient initialMatches={matches} />;
+  const [matches, playlists] = await Promise.all([
+    sportsService.getSportsMatches(),
+    sportsService.getSportsPlaylists(),
+  ]);
+  return (
+    <SportsClient
+      initialMatches={matches}
+      playlists={playlists}
+    />
+  );
 }

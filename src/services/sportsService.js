@@ -1,51 +1,68 @@
 import { API_CONFIG } from "../config/api.js";
-import { SPORTS } from "../data/sports.js";
-import { MUSIC, TRENDING_ARTISTS } from "../data/music.js";
 import { apiRequest } from "./apiClient.js";
+import { normalizeCatalogItem, unwrapApiItems } from "./apiAdapters.js";
+
+async function getTypeWise(type) {
+  const res = await apiRequest(API_CONFIG.ENDPOINTS.TYPE_WISE_ITEMS, {
+    body: { lang: "0", type, category: "", per_page: "100", page: "1", order_by: "ASC" },
+  });
+  return unwrapApiItems(res.data).map(normalizeCatalogItem).filter(Boolean);
+}
 
 export const sportsService = {
   async getSportsMatches() {
-    const res = await apiRequest(API_CONFIG.ENDPOINTS.SPORTS, {
-      mockHandler: () => SPORTS,
+    return getTypeWise("sports");
+  },
+
+  async getSportsPlaylists(category = "") {
+    const res = await apiRequest(API_CONFIG.ENDPOINTS.TYPE_CATEGORY_WISE_ITEMS, {
+      body: { lang: "0", type: "sports", category, order_by: "ASC" },
     });
-    return res.data || [];
+    return unwrapApiItems(res.data).map((playlist) => ({
+      id: playlist.id,
+      name: playlist.name,
+      slug: playlist.slug,
+      image: playlist.image,
+      videos: (playlist.videos || [])
+        .map((video) => normalizeCatalogItem({
+          ...video,
+          category_name: playlist.name,
+        }))
+        .filter(Boolean),
+    }));
   },
 
   async getFeaturedSports() {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.SPORTS}?featured=true`, {
-      mockHandler: () => SPORTS.filter((s) => s.status === "LIVE").slice(0, 2),
-    });
-    return res.data || [];
+    const highlights = await this.getSportsHighlights();
+    return highlights.slice(0, 2);
   },
 
   async getSportsHighlights() {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.SPORTS}?type=highlight`, {
-      mockHandler: () => SPORTS.filter((s) => s.status === "HIGHLIGHT" || s.status === "LIVE"),
+    const res = await apiRequest(API_CONFIG.ENDPOINTS.HOME_PLAYLIST_ITEMS, {
+      body: {
+        lang: "0",
+        home_playlist: "452e53b66d8efc4f9bb3599e36e596",
+        order_by: "ASC",
+      },
     });
-    return res.data || [];
+    const playlist = unwrapApiItems(res.data)[0];
+    return (playlist?.videos || []).map(normalizeCatalogItem).filter(Boolean);
   },
 
   async getSportById(id) {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.SPORTS}/${id}`, {
-      mockHandler: () => SPORTS.find((s) => s.id === id || s.slug === id) || null,
-    });
-    return res.data;
+    const sports = await getTypeWise("sports");
+    return sports.find((sport) => String(sport.id) === String(id) || sport.slug === id) || null;
   },
 };
 
 export const musicService = {
   async getMusicVideos() {
-    const res = await apiRequest(API_CONFIG.ENDPOINTS.MUSIC || "/api/music", {
-      mockHandler: () => MUSIC,
-    });
-    return res.data || [];
+    return getTypeWise("music");
   },
 
   async getMusicById(id) {
-    const res = await apiRequest(`/api/music/${id}`, {
-      mockHandler: () => MUSIC.find((m) => m.id === id || m.slug === id) || null,
-    });
-    return res.data;
+    const music = await getTypeWise("music");
+    return music.find((item) => String(item.id) === String(id) || item.slug === id) || null;
   },
 
   async getTrendingArtists() {

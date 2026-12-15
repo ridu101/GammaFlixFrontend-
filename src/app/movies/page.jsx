@@ -8,11 +8,22 @@ export const metadata = {
 };
 
 export default async function MoviesPage() {
-  const movies = await movieService.getMovies();
+  const [movies, banglaClassics, banglaRomantic, actionMovies] =
+    await Promise.all([
+      movieService.getMovies(),
+      movieService.getBanglaClassicMovies(),
+      movieService.getBanglaRomanticMovies(),
+      movieService.getActionMovies(),
+    ]);
 
   return (
     <Suspense fallback={<div className="min-h-screen bg-[#080808]" />}>
-      <MoviesClient initialMovies={movies} />
+      <MoviesClient
+        initialMovies={movies}
+        banglaClassics={banglaClassics}
+        banglaRomantic={banglaRomantic}
+        actionMovies={actionMovies}
+      />
     </Suspense>
   );
 }

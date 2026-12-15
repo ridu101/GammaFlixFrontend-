@@ -4,29 +4,36 @@ import { useEffect, useRef, useState } from "react";
 import { Radio, Tv } from "lucide-react";
 import ChannelLogo from "@/components/live-tv/ChannelLogo.jsx";
 import PosterArt from "@/components/ui/PosterArt.jsx";
-
-const DEMO_CHANNEL_VIDEO_URL =
-  "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+import { watchService } from "@/services/watchService.js";
 
 export default function ChannelPlayerPanel({ channel }) {
   const videoRef = useRef(null);
   const [playerError, setPlayerError] = useState("");
-
-  const channelStreamUrl =
-    channel?.hlsUrl ||
-    channel?.hls_url ||
-    channel?.liveStreamUrl ||
-    channel?.live_stream_url ||
-    channel?.streamUrl ||
-    channel?.stream_url ||
-    channel?.videoUrl ||
-    channel?.video_url ||
-    "";
-  const isDemoStream = !channelStreamUrl && Boolean(channel?.isDemoChannel);
-  const streamUrl = channelStreamUrl || (isDemoStream ? DEMO_CHANNEL_VIDEO_URL : "");
+  const [streamUrl, setStreamUrl] = useState("");
+  const [streamLoading, setStreamLoading] = useState(false);
 
   useEffect(() => {
     setPlayerError("");
+    setStreamUrl("");
+    if (!channel) return undefined;
+    let active = true;
+    setStreamLoading(true);
+    watchService
+      .getLive(channel)
+      .then((result) => {
+        if (!active) return;
+        setStreamUrl(result.streamUrl);
+        if (result.error) setPlayerError(result.error);
+        setStreamLoading(false);
+      })
+      .catch((error) => {
+        if (!active) return;
+        setPlayerError(error?.message || "The live stream request failed.");
+        setStreamLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [channel?.id]);
 
   useEffect(() => {
@@ -103,7 +110,7 @@ export default function ChannelPlayerPanel({ channel }) {
   return (
     <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#111] shadow-[0_24px_70px_rgba(0,0,0,0.3)]">
       <div
-        className="gf-live-player relative aspect-video overflow-hidden bg-black"
+        className="gf-live-player relative h-[260px] max-h-[68svh] overflow-hidden bg-black sm:h-[360px] lg:h-[480px] xl:h-[520px]"
         aria-label={`${channel.name} live player`}
       >
         {streamUrl ? (
@@ -118,7 +125,7 @@ export default function ChannelPlayerPanel({ channel }) {
             playsInline
             onCanPlay={() => {
               videoRef.current?.play().catch(() => {
-                setPlayerError("Press play to start the demo stream.");
+                setPlayerError("Press play to start the live stream.");
               });
             }}
             onError={() =>
@@ -132,7 +139,6 @@ export default function ChannelPlayerPanel({ channel }) {
               src={channel.backdrop || channel.poster}
               alt={`${channel.name} channel artwork`}
               title={channel.name}
-              subtitle={`${channel.category} · ${channel.shortCode}`}
               artTheme={channel.artTheme}
               variant="hero"
               priority
@@ -151,20 +157,18 @@ export default function ChannelPlayerPanel({ channel }) {
           </>
         )}
 
+        {streamLoading && (
+          <div className="absolute inset-0 z-10 grid place-items-center bg-black/55">
+            <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[#ED1C24]" />
+          </div>
+        )}
+
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-3 sm:p-5">
           <span
-            className={`inline-flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[10px] font-extrabold tracking-[0.12em] text-white sm:text-xs ${
-              isDemoStream ? "bg-black/65" : "bg-[#E11D2E]"
-            }`}
+            className="inline-flex items-center gap-2 rounded-md bg-[#E11D2E] px-2.5 py-1.5 text-[10px] font-extrabold tracking-[0.12em] text-white sm:text-xs"
           >
-            {isDemoStream ? (
-              "DEMO"
-            ) : (
-              <>
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
-                LIVE
-              </>
-            )}
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+              LIVE
           </span>
           <span className="rounded-md border border-white/15 bg-black/50 px-2.5 py-1.5 text-[10px] font-semibold text-white/85 backdrop-blur sm:text-xs">
             {channel.shortCode}
@@ -193,9 +197,6 @@ export default function ChannelPlayerPanel({ channel }) {
                 Live channel
               </span>
             </div>
-            <p className="truncate text-[11px] text-[#A3A3A3] sm:text-xs">
-              {channel.category} · {channel.viewers || "Live"}
-            </p>
           </div>
         </div>
 

@@ -11,12 +11,10 @@ import useCarouselNavigation from "@/hooks/useCarouselNavigation.js";
 
 export default function ContentCarousel({
   title,
-  subtitle = "",
   items = [],
   viewAllHref = "",
   variant = "standard",
   cardSize = "standard",
-  onRemoveHistory = null,
 }) {
   const sectionRef = useRef(null);
   const uid = useId().replace(/:/g, "");
@@ -36,10 +34,6 @@ export default function ContentCarousel({
   const isWide = variant === "wide" || variant === "continue" || variant === "channel";
   const isFloating = variant === "floating";
   const isCompact = cardSize === "compact";
-  const slideSize =
-    cardSize === "compact"
-      ? "!w-[44vw] max-w-[190px] sm:!max-w-none sm:!w-[300px] md:!w-[280px] lg:!w-[268px]"
-      : "!w-[44vw] max-w-[190px] sm:!max-w-none sm:!w-[360px] md:!w-[410px] lg:!w-[480px]";
 
   return (
     <section
@@ -52,11 +46,6 @@ export default function ContentCarousel({
             <h2 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight truncate">
               {title}
             </h2>
-            {subtitle && (
-              <p className="text-xs sm:text-sm text-[#A3A3A3] mt-0.5 truncate">
-                {subtitle}
-              </p>
-            )}
           </div>
 
           {viewAllHref && (
@@ -102,14 +91,13 @@ export default function ContentCarousel({
               return (
                 <SwiperSlide
                   key={`${actualItem.id}-${idx}`}
-                  className={slideSize}
+                  className="gf-video-card-slide"
                 >
                   <AdvancedMovieCard
                     item={actualItem}
                     variant={variant === "floating" ? "original" : variant}
                     rank={variant === "trending" ? idx + 1 : null}
                     progress={progress}
-                    onRemoveHistory={onRemoveHistory}
                     spatialOffset={offset}
                   />
                 </SwiperSlide>

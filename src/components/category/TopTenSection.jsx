@@ -17,7 +17,6 @@ export function TopTenCard({ item, rank, spatialOffset = 0 }) {
     <AdvancedMovieCard
       item={item}
       variant="trending"
-      categoryLabel={item.categoryLabel}
       imageOrientation="portrait"
       overlayRank={rank ?? item.rank ?? 1}
       spatialOffset={spatialOffset}
@@ -91,7 +90,7 @@ export default function TopTenSection({ items = [] }) {
             {items.slice(0, 10).map((item, idx) => (
               <SwiperSlide
                 key={`${item.id}-${idx}`}
-                className="!w-[33vw] min-w-[120px] max-w-[138px] sm:!max-w-none sm:!w-[210px] md:!w-[220px] lg:!w-[225px]"
+                className="gf-video-card-slide"
               >
                 <TopTenCard
                   item={item}

@@ -7,54 +7,42 @@ import HomeClient from "@/components/home/HomeClient.jsx";
 
 export default async function HomePage() {
   const [
+    heroItems,
     hotAndFresh,
     topTen,
+    rakkhosNatok,
+    paglaHawaOriginals,
     dramas,
     banglaClassics,
     banglaRomantic,
     actionMovies,
-    featuredMovies,
-    allMovies,
     featuredSports,
     sportsHighlights,
     cartoons,
     series,
   ] = await Promise.all([
+    categoryService.getHeroItems(),
     categoryService.getHotAndFresh(),
     categoryService.getTopTen(),
+    dramaService.getRakkhosNatok(),
+    dramaService.getPaglaHawaOriginals(),
     dramaService.getDramas(),
     movieService.getBanglaClassicMovies(),
     movieService.getBanglaRomanticMovies(),
     movieService.getActionMovies(),
-    movieService.getFeaturedMovies(),
-    movieService.getMovies(),
     sportsService.getFeaturedSports(),
     sportsService.getSportsHighlights(),
     categoryService.getTrendingCartoons(),
     seriesService.getSeries(),
   ]);
 
-  const monsoonHeroImage =
-    "https://assets-prod.services.toffeelive.com/w_1920,q_75,f_webp/Wi7P9JQBv9knK3AHqSu8/posters/2a4c50bc-0be0-4616-842c-cf9db697eb60.png";
-  const heroItems = [...featuredMovies, ...allMovies]
-    .filter(
-      (movie, index, movies) =>
-        movie.id !== "movie-003" &&
-        movies.findIndex((candidate) => candidate.id === movie.id) === index
-    )
-    .slice(0, 4)
-    .map((movie) => {
-      if (movie.slug === "padma-monsoon-chronicles") {
-        return { ...movie, heroBackdrop: monsoonHeroImage };
-      }
-      return movie;
-    });
-
   return (
     <HomeClient
       heroItems={heroItems}
       hotAndFresh={hotAndFresh}
       topTen={topTen}
+      rakkhosNatok={rakkhosNatok}
+      paglaHawaOriginals={paglaHawaOriginals}
       dramas={dramas}
       banglaClassics={banglaClassics}
       banglaRomantic={banglaRomantic}

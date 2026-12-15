@@ -30,9 +30,6 @@ export default function ContinueWatchingClient({ catalog = [] }) {
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-white">
               Continue Watching
             </h1>
-            <p className="text-sm text-[#A3A3A3] mt-1">
-              Resume playback right where you paused across movies and episodes.
-            </p>
           </div>
 
           {items.length > 0 && (
@@ -50,7 +47,7 @@ export default function ContinueWatchingClient({ catalog = [] }) {
         </div>
 
         {items.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="gf-video-card-grid">
             {items.map((entry) => (
               <div
                 key={entry.id}

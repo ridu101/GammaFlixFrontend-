@@ -120,13 +120,13 @@ export default function SearchClient() {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-5">
+          <div className="gf-video-card-grid">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="aspect-video rounded-xl gf-shimmer" />
             ))}
           </div>
         ) : results.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-5 pb-8">
+          <div className="gf-video-card-grid pb-8">
             {results.map((item) => (
               <AdvancedMovieCard
                 key={item.id}

@@ -5,19 +5,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Calendar,
-  Check,
   Flame,
-  Info,
   Play,
-  Plus,
   Radio,
   Sparkles,
   Star,
-  Trash2,
-  X,
 } from "lucide-react";
-import { useLibraryStore } from "@/store/useLibraryStore.js";
-import { useUIStore } from "@/store/useUIStore.js";
 import { getTitleHref, getWatchHref } from "@/utils/formatters.js";
 import PosterArt from "@/components/ui/PosterArt.jsx";
 
@@ -27,8 +20,6 @@ export default function AdvancedMovieCard({
   rank = null,
   progress = null,
   badge = null,
-  categoryLabel = null,
-  onRemoveHistory = null,
   spatialOffset = 0,
   imageOrientation = "landscape",
   overlayRank = null,
@@ -36,14 +27,10 @@ export default function AdvancedMovieCard({
   const [mobileInfoOpen, setMobileInfoOpen] = useState(false);
 
   const router = useRouter();
-  const myListIds = useLibraryStore((s) => s.myListIds);
-  const toggleMyList = useLibraryStore((s) => s.toggleMyList);
-  const addToast = useUIStore((s) => s.addToast);
 
   if (!item) return null;
 
   const title = item.title || item.name;
-  const inList = myListIds.includes(item.id);
   const detailHref = getTitleHref(item);
   const isPortrait = imageOrientation === "portrait";
   const primaryImage = isPortrait
@@ -51,26 +38,10 @@ export default function AdvancedMovieCard({
     : item.backdrop || item.poster;
   const activeBadge = badge || item.freshBadge || null;
 
-  const handleWatchlistClick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const added = toggleMyList(item.id);
-    addToast(
-      added ? `Added "${title}" to My List` : `Removed "${title}" from My List`,
-      added ? "success" : "info"
-    );
-  };
-
   const handlePlayClick = (e) => {
     e.preventDefault();
     e.stopPropagation();
     router.push(getWatchHref(item));
-  };
-
-  const handleRemoveClick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (onRemoveHistory) onRemoveHistory(item.id);
   };
 
   const handleCardClick = (e) => {
@@ -83,21 +54,6 @@ export default function AdvancedMovieCard({
       setMobileInfoOpen(true);
     }
   };
-
-  const resolvedCategory =
-    categoryLabel ||
-    item.categoryLabel ||
-    item.category ||
-    item.genres?.[0] ||
-    (item.type === "series"
-      ? "Series"
-      : item.type === "drama"
-      ? "Drama"
-      : item.type === "cartoon"
-      ? "Kids"
-      : item.type === "sport"
-      ? "Sports"
-      : "Movie");
 
   return (
     <article
@@ -129,8 +85,8 @@ export default function AdvancedMovieCard({
                 src={primaryImage}
                 alt={title}
                 title={title}
-                subtitle={resolvedCategory}
                 artTheme={item.artTheme}
+                showText={false}
                 variant={primaryImage && !isPortrait ? "hero" : "poster"}
                 sizes={
                   isPortrait
@@ -204,6 +160,16 @@ export default function AdvancedMovieCard({
           )}
         </div>
 
+        <button
+          type="button"
+          onClick={handlePlayClick}
+          aria-label={`Play ${title}`}
+          className="gf-expand-card__hover-only absolute bottom-3 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#ED1C24] px-3 py-1.5 text-[11px] font-bold text-white shadow-[0_5px_14px_rgba(237,28,36,0.42)] transition-transform hover:scale-105 hover:bg-[#B5121B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+          <span>Play Now</span>
+        </button>
+
         {overlayRank !== null && overlayRank !== undefined && (
           <div
             aria-hidden="true"
@@ -213,83 +179,6 @@ export default function AdvancedMovieCard({
             {overlayRank}
           </div>
         )}
-
-        <div className="gf-expand-card__drawer">
-          <div className="gf-expand-card__drawer-inner bg-gradient-to-t from-[#080808]/95 via-[#080808]/70 to-transparent px-1.5 py-2 sm:px-3.5 sm:py-2.5">
-            <div className="mb-1.5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1 sm:gap-1.5">
-                <button
-                  type="button"
-                  onClick={handlePlayClick}
-                  aria-label={`Play ${title}`}
-                  className="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-[#ED1C24] hover:bg-[#B5121B] text-white text-[10px] font-semibold shadow-[0_4px_14px_rgba(237,28,36,0.4)] transition-all hover:scale-105 sm:gap-1.5 sm:h-8 sm:px-3.5 sm:text-xs"
-                >
-                  <Play className="w-3 h-3 fill-current sm:w-3.5 sm:h-3.5" />
-                  <span className="max-[380px]:hidden sm:inline">Play</span>
-                </button>
-
-                {variant === "continue" && onRemoveHistory ? (
-                  <button
-                    type="button"
-                    onClick={handleRemoveClick}
-                    aria-label={`Remove ${title} from Continue Watching`}
-                    className="w-6 h-6 rounded-full bg-white/10 hover:bg-[#ED1C24] text-white flex items-center justify-center border border-white/18 transition-colors sm:w-8 sm:h-8"
-                  >
-                    <Trash2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                  </button>
-                ) : (
-                  item.type !== "channel" && (
-                    <button
-                      type="button"
-                      onClick={handleWatchlistClick}
-                      aria-label={inList ? `Remove ${title} from My List` : `Add ${title} to My List`}
-                      title={inList ? "In My List" : "Add to My List"}
-                      className={`w-6 h-6 rounded-full flex items-center justify-center border transition-colors sm:w-8 sm:h-8 ${
-                        inList
-                          ? "bg-[#ED1C24]/20 border-[#ED1C24] text-white"
-                          : "bg-white/10 hover:bg-white/18 border-white/20 text-white hover:border-[#ED1C24]"
-                      }`}
-                    >
-                      {inList ? (
-                        <Check className="w-3 h-3 text-[#ED1C24] sm:w-3.5 sm:h-3.5" />
-                      ) : (
-                        <Plus className="w-3 h-3 sm:w-4 sm:h-4" />
-                      )}
-                    </button>
-                  )
-                )}
-
-                <Link
-                  href={detailHref}
-                  aria-label={`More details about ${title}`}
-                  title="Details"
-                  className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/18 border border-white/20 hover:border-[#ED1C24] text-white flex items-center justify-center transition-colors sm:w-8 sm:h-8"
-                >
-                  <Info className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                </Link>
-              </div>
-
-              <div className="flex items-center">
-                {mobileInfoOpen && (
-                  <button
-                    type="button"
-                    onClick={() => setMobileInfoOpen(false)}
-                    aria-label={`Close ${title} preview`}
-                    className="lg:hidden w-7 h-7 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <Link href={detailHref} className="block">
-              <h3 className="font-display font-bold text-sm sm:text-[15px] text-white leading-snug line-clamp-1 hover:text-[#ED1C24] transition-colors">
-                {title}
-              </h3>
-            </Link>
-          </div>
-        </div>
       </div>
     </article>
   );

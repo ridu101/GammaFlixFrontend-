@@ -13,6 +13,8 @@ export default function HomeClient({
   heroItems = [],
   hotAndFresh = [],
   topTen = [],
+  rakkhosNatok = [],
+  paglaHawaOriginals = [],
   dramas = [],
   banglaClassics = [],
   banglaRomantic = [],
@@ -40,6 +42,24 @@ export default function HomeClient({
 
         <SignatureSection items={signatureItems} />
 
+        {/* Rakkhos Natok — API home playlist */}
+        <ContentCarousel
+          title="Rakkhos Natok"
+          cardSize="compact"
+          items={rakkhosNatok}
+          viewAllHref={`${ROUTES.PLAYLIST}/1bd061732dc281d5ebd39db1df7960`}
+          variant="wide"
+        />
+
+        {/* Pagla Hawa Originals — API home playlist */}
+        <ContentCarousel
+          title="Pagla Hawa Originals"
+          cardSize="compact"
+          items={paglaHawaOriginals}
+          viewAllHref={`${ROUTES.PLAYLIST}/f1c6fc9e51f19f92a02c14b8633e6c`}
+          variant="wide"
+        />
+
         {/* A. Dramas */}
         <ContentCarousel
           title="Dramas"
@@ -54,7 +74,7 @@ export default function HomeClient({
           title="Bangla Classic Movies"
           cardSize="compact"
           items={banglaClassics}
-          viewAllHref={`${ROUTES.MOVIES}?genre=Bangla+Classic`}
+          viewAllHref={`${ROUTES.PLAYLIST}/f78673d9b6f260098638731bea6e3f`}
           variant="compact"
         />
 
@@ -63,7 +83,7 @@ export default function HomeClient({
           title="Bangla Romantic Movies"
           cardSize="compact"
           items={banglaRomantic}
-          viewAllHref={`${ROUTES.MOVIES}?genre=Bangla+Romantic`}
+          viewAllHref={`${ROUTES.PLAYLIST}/845171d4512649937ec69499dc615b`}
           variant="standard"
         />
 
@@ -72,7 +92,7 @@ export default function HomeClient({
           title="Action Movies"
           cardSize="compact"
           items={actionMovies}
-          viewAllHref={`${ROUTES.MOVIES}?genre=Action`}
+          viewAllHref={`${ROUTES.PLAYLIST}/b183c7077d8b5fd32d604a09cf55eb`}
           variant="wide"
         />
 

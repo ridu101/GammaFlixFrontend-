@@ -55,7 +55,7 @@ export default function SportsSection({ featuredSports = [], highlights = [] }) 
         )}
 
         {/* Sports Highlights Horizontal Expanding Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2 sm:gap-5">
+        <div className="gf-video-card-grid">
           {cards.slice(0, 4).map((item) => (
             <AdvancedMovieCard key={item.id} item={item} variant="wide" />
           ))}

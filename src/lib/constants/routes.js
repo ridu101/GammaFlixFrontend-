@@ -19,6 +19,7 @@ export const ROUTES = {
   PLANS: "/plans",
   HOT_AND_FRESH: "/hot-and-fresh",
   TOP_TEN: "/top-10",
+  PLAYLIST: "/playlist",
 };
 
 export const PRIMARY_NAV_ITEMS = [

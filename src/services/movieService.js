@@ -1,78 +1,81 @@
 import { API_CONFIG } from "../config/api.js";
-import { MOVIES } from "../data/movies.js";
 import { apiRequest } from "./apiClient.js";
+import { normalizeCatalogItem, unwrapApiItems } from "./apiAdapters.js";
+
+async function getTypeWiseMovies(options = {}) {
+  const res = await apiRequest(API_CONFIG.ENDPOINTS.TYPE_WISE_ITEMS, {
+    body: {
+      lang: "0",
+      type: "movies",
+      category: options.category || "",
+      per_page: "100",
+      page: "1",
+      order_by: "ASC",
+    },
+  });
+  return unwrapApiItems(res.data).map(normalizeCatalogItem).filter(Boolean);
+}
 
 export const movieService = {
   async getMovies() {
-    const res = await apiRequest(API_CONFIG.ENDPOINTS.MOVIES, {
-      mockHandler: () => MOVIES,
-    });
-    return res.data || [];
+    return getTypeWiseMovies();
   },
 
   async getBanglaClassicMovies() {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.MOVIES}?category=bangla-classic`, {
-      mockHandler: () =>
-        MOVIES.filter((m) => m.isBanglaClassic || m.genres?.includes("Bangla Classic")),
+    const res = await apiRequest(API_CONFIG.ENDPOINTS.HOME_PLAYLIST_ITEMS, {
+      body: { lang: "0", home_playlist: "f78673d9b6f260098638731bea6e3f", order_by: "ASC" },
     });
-    return res.data || [];
+    const playlist = unwrapApiItems(res.data)[0];
+    return (playlist?.videos || []).map(normalizeCatalogItem).filter(Boolean);
   },
 
   async getBanglaRomanticMovies() {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.MOVIES}?category=bangla-romantic`, {
-      mockHandler: () =>
-        MOVIES.filter(
-          (m) => m.isBanglaRomantic || (m.isBangla && m.genres?.includes("Romance"))
-        ),
+    const res = await apiRequest(API_CONFIG.ENDPOINTS.HOME_PLAYLIST_ITEMS, {
+      body: { lang: "0", home_playlist: "845171d4512649937ec69499dc615b", order_by: "ASC" },
     });
-    return res.data || [];
+    const playlist = unwrapApiItems(res.data)[0];
+    return (playlist?.videos || []).map(normalizeCatalogItem).filter(Boolean);
   },
 
   async getActionMovies() {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.MOVIES}?category=action`, {
-      mockHandler: () => MOVIES.filter((m) => m.genres?.includes("Action")),
+    const res = await apiRequest(API_CONFIG.ENDPOINTS.HOME_PLAYLIST_ITEMS, {
+      body: { lang: "0", home_playlist: "b183c7077d8b5fd32d604a09cf55eb", order_by: "ASC" },
     });
-    return res.data || [];
+    const playlist = unwrapApiItems(res.data)[0];
+    return (playlist?.videos || []).map(normalizeCatalogItem).filter(Boolean);
   },
 
   async getFeaturedMovies() {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.MOVIES}?featured=true`, {
-      mockHandler: () => MOVIES.filter((m) => m.featured),
-    });
-    return res.data || [];
+    const movies = await getTypeWiseMovies();
+    return movies.slice(0, 4);
   },
 
   async getTrendingMovies() {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.MOVIES}?trending=true`, {
-      mockHandler: () => MOVIES.filter((m) => m.isTrending),
-    });
-    return res.data || [];
+    return getTypeWiseMovies();
   },
 
   async getMovieBySlug(slug) {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.MOVIES}/${slug}`, {
-      mockHandler: () => MOVIES.find((m) => m.slug === slug || m.id === slug) || null,
-    });
-    return res.data;
+    const movies = await getTypeWiseMovies();
+    return movies.find((movie) => movie.slug === slug || movie.id === slug) || null;
   },
 
   async getMovieById(id) {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.MOVIES}/id/${id}`, {
-      mockHandler: () => MOVIES.find((m) => m.id === id) || null,
-    });
-    return res.data;
+    const movies = await getTypeWiseMovies();
+    return movies.find((movie) => String(movie.id) === String(id)) || null;
   },
 
   async getSimilarMovies(movie) {
     if (!movie) return [];
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.MOVIES}/${movie.id}/similar`, {
-      mockHandler: () =>
-        MOVIES.filter(
-          (m) =>
-            m.id !== movie.id &&
-            m.genres?.some((g) => movie.genres?.includes(g))
-        ).slice(0, 8),
+    const res = await apiRequest(API_CONFIG.ENDPOINTS.RECOMMEND_VIDEO, {
+      body: {
+        lang: "0",
+        type: "movies",
+        courrent_item: movie.slug || movie.id,
+        per_page: "10",
+        page: "1",
+        order_by: "DESC",
+      },
     });
-    return res.data || [];
+    return unwrapApiItems(res.data).map(normalizeCatalogItem).filter(Boolean);
   },
 };

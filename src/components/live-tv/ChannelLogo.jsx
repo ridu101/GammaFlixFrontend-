@@ -16,6 +16,9 @@ export default function ChannelLogo({ channel, size = 48 }) {
     channel.icon_url,
     channel.logo,
     channel.icon,
+    channel.image,
+    channel.poster,
+    channel.backdrop,
   ].find((value) => typeof value === "string" && value.trim());
   const [imageError, setImageError] = useState(false);
 

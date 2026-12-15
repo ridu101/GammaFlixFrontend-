@@ -27,7 +27,7 @@ export default async function HotAndFreshPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 sm:gap-5 pb-8">
+        <div className="gf-video-card-grid pb-8">
           {items.map((item) => (
             <HotAndFreshCard key={item.id} item={item} />
           ))}

@@ -146,11 +146,11 @@ export default function PosterArt({
   src,
   alt,
   title,
-  subtitle,
   artTheme,
   className = "",
   imgClassName = "",
   variant = "poster",
+  showText = true,
   sizes = "(max-width: 768px) 50vw, (max-width: 1280px) 25vw, 20vw",
   priority = false,
 }) {
@@ -204,12 +204,13 @@ export default function PosterArt({
             <MotifVector motif={motif} primary={primary} secondary={secondary} title={title} />
           </div>
 
-          <div className="relative z-10 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-white/60">
-            <span className="text-[#ED1C24]">GammaFlix</span>
-            {subtitle && <span className="truncate max-w-[120px]">{subtitle}</span>}
-          </div>
+          {showText && (
+            <div className="relative z-10 flex items-center text-[10px] font-semibold tracking-wider uppercase text-white/60">
+              <span className="text-[#ED1C24]">GammaFlix</span>
+            </div>
+          )}
 
-          {variant !== "hero" && title && (
+          {showText && variant !== "hero" && title && (
             <div className="relative z-10 mt-auto pt-8">
               <div
                 className="w-8 h-[2px] mb-2 rounded-full"

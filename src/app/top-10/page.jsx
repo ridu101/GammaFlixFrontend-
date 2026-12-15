@@ -26,7 +26,7 @@ export default async function TopTenPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 pb-8">
+        <div className="gf-video-card-grid pb-8">
           {items.slice(0, 10).map((item, idx) => (
             <TopTenCard key={item.id} item={item} rank={item.rank || idx + 1} />
           ))}

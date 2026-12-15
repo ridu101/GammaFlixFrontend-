@@ -74,9 +74,6 @@ export default function Footer() {
             <h2 className="font-display text-sm font-semibold text-white">
               Your Ultimate Entertainment Destination
             </h2>
-            <p className="max-w-[280px] text-sm leading-relaxed text-white/60">
-              Movies, dramas, live TV and more — all in one place. Anytime. Anywhere.
-            </p>
             <Link
               href={ROUTES.PLANS}
               className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-gradient-to-r from-[#B5121B] to-[#ED1C24] px-4 py-2 text-xs font-bold tracking-wide text-white shadow-[0_4px_14px_rgba(237,28,36,0.28),inset_0_1px_0_rgba(255,255,255,0.32)] transition-all hover:-translate-y-0.5 hover:shadow-[0_5px_18px_rgba(237,28,36,0.4),inset_0_1px_0_rgba(255,255,255,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
@@ -145,17 +142,14 @@ export default function Footer() {
           </nav>
 
           <section className="relative overflow-hidden md:col-span-2 xl:col-span-1 xl:pl-8">
-            <h2 className="mb-2 flex items-center gap-2 font-display text-sm font-bold text-white">
+            <h2 className="mb-3 flex items-center gap-2 font-display text-sm font-bold text-white">
               <Mail className="h-5 w-5 text-[#ED1C24]" />
               Stay Connected
             </h2>
-            <p className="mb-4 text-sm text-white/55">
-              Get in touch or share GammaFlix with friends.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <a
                 href="mailto:support@gammaflix.com"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white/75 transition-colors hover:border-[#ED1C24]/50 hover:text-white"
+                className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white/75 transition-colors hover:border-[#ED1C24]/50 hover:text-white"
               >
                 <Mail className="h-4 w-4 text-white/55" />
                 support@gammaflix.com

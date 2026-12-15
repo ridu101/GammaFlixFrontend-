@@ -50,7 +50,6 @@ export default function SpatialShowcase({ items = [] }) {
             closestIdx = idx;
           }
 
-          const scale = 1.08 - Math.min(0.2, Math.abs(norm) * 0.2);
           const rotateY = norm * -16;
           const rotateZ = norm * 2.2;
           const yOffset = (idx % 2 === 0 ? -14 : 14) * Math.abs(norm);
@@ -60,7 +59,7 @@ export default function SpatialShowcase({ items = [] }) {
             1
           )}px, 0) rotateY(${rotateY.toFixed(2)}deg) rotateZ(${rotateZ.toFixed(
             2
-          )}deg) scale(${scale.toFixed(3)})`;
+          )}deg)`;
           el.style.opacity = opacity.toFixed(2);
           el.style.zIndex = String(Math.round(30 - Math.abs(norm) * 20));
         });
@@ -131,11 +130,6 @@ export default function SpatialShowcase({ items = [] }) {
             <h2 className="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight">
               Cinematic Spatial Showcase
             </h2>
-            <p className="text-xs sm:text-sm text-[#A3A3A3] mt-1 max-w-xl">
-              {activeItem
-                ? `Spotlight: ${activeItem.title} · ${activeItem.language} · ${activeItem.releaseYear}`
-                : "Scroll horizontally through flagship premieres and curated stories."}
-            </p>
           </div>
 
           <div className="flex items-center gap-4">
@@ -169,7 +163,7 @@ export default function SpatialShowcase({ items = [] }) {
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
-              className="w-[44vw] max-w-[190px] sm:max-w-none sm:w-[360px] md:w-[410px] lg:w-[480px] shrink-0 snap-center will-change-transform transition-opacity duration-200"
+              className="gf-video-card-slide shrink-0 snap-center will-change-transform transition-opacity duration-200"
             >
               <AdvancedMovieCard
                 item={item}

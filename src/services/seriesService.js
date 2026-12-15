@@ -2,20 +2,30 @@ import { API_CONFIG } from "../config/api.js";
 import { SERIES } from "../data/series.js";
 import { EPISODES } from "../data/episodes.js";
 import { apiRequest } from "./apiClient.js";
+import { normalizeCatalogItem, unwrapApiItems } from "./apiAdapters.js";
+
+async function getWebSeriesList() {
+  const res = await apiRequest(API_CONFIG.ENDPOINTS.TYPE_WISE_ITEMS, {
+    body: {
+      lang: "0",
+      type: "series",
+      category: "",
+      per_page: "100",
+      page: "1",
+      order_by: "ASC",
+    },
+  });
+  return unwrapApiItems(res.data).map(normalizeCatalogItem).filter(Boolean);
+}
 
 export const seriesService = {
   async getSeries() {
-    const res = await apiRequest(API_CONFIG.ENDPOINTS.SERIES, {
-      mockHandler: () => SERIES,
-    });
-    return res.data || [];
+    return getWebSeriesList();
   },
 
   async getSeriesBySlug(slug) {
-    const res = await apiRequest(`${API_CONFIG.ENDPOINTS.SERIES}/${slug}`, {
-      mockHandler: () => SERIES.find((s) => s.slug === slug || s.id === slug) || null,
-    });
-    return res.data;
+    const series = await getWebSeriesList();
+    return series.find((item) => item.slug === slug || item.id === slug) || null;
   },
 
   async getEpisodesBySeries(seriesId, season = null) {

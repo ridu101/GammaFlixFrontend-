@@ -15,9 +15,6 @@ export default function MusicClient({ videos = [], artists = [] }) {
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
             Music Videos & Live Sessions
           </h1>
-          <p className="text-sm text-[#A3A3A3] mt-1">
-            Concert films, Bangla indie acoustics, folk fusion, and spatial audio performances.
-          </p>
         </div>
 
         {featured && (
@@ -48,7 +45,6 @@ export default function MusicClient({ videos = [], artists = [] }) {
                 src={featured.backdrop || featured.poster}
                 alt={`${featured.title} performance artwork`}
                 title={featured.title}
-                subtitle={featured.artist}
                 artTheme={featured.artTheme}
               />
             </div>
@@ -93,7 +89,7 @@ export default function MusicClient({ videos = [], artists = [] }) {
           <h2 className="font-display font-bold text-xl sm:text-2xl text-white mb-4">
             Popular Music Videos
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="gf-video-card-grid">
             {videos.map((v) => (
               <Link
                 key={v.id}
@@ -105,7 +101,6 @@ export default function MusicClient({ videos = [], artists = [] }) {
                     src={v.backdrop || v.poster}
                     alt={`${v.title} artwork`}
                     title={v.title}
-                    subtitle={v.artist}
                     artTheme={v.artTheme}
                   />
                   <div className="absolute inset-0 bg-black/25 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

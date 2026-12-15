@@ -16,7 +16,6 @@ export function HotAndFreshCard({ item }) {
     <AdvancedMovieCard
       item={item}
       badge={item.freshBadge || "NEW"}
-      categoryLabel={item.categoryLabel}
     />
   );
 }
@@ -87,7 +86,7 @@ export default function HotAndFreshSection({ items = [] }) {
             {items.map((item, idx) => (
               <SwiperSlide
                 key={`${item.id}-${idx}`}
-                className="!w-[44vw] max-w-[190px] sm:!max-w-none sm:!w-[300px] md:!w-[280px] lg:!w-[268px]"
+                className="gf-video-card-slide"
               >
                 <HotAndFreshCard item={item} />
               </SwiperSlide>

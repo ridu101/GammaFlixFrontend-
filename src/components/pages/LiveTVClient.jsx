@@ -50,7 +50,6 @@ export default function LiveTVClient({ initialChannels = [] }) {
                       src={ch.backdrop || ch.poster}
                       alt={`${ch.name} channel artwork`}
                       title={ch.name}
-                      subtitle={ch.category}
                       artTheme={ch.artTheme}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-transparent to-transparent" />

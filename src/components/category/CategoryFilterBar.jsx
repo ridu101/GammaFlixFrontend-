@@ -4,6 +4,7 @@ export default function CategoryFilterBar({
   onChange,
   label = "Filter content",
   className = "",
+  wrap = false,
 }) {
   if (options.length === 0) return null;
 
@@ -11,7 +12,11 @@ export default function CategoryFilterBar({
     <div
       role="group"
       aria-label={label}
-      className={`flex max-w-full items-center gap-2 overflow-x-auto overscroll-x-contain scroll-smooth gf-no-scrollbar ${className}`}
+      className={`flex max-w-full items-center gap-2 ${
+        wrap
+          ? "flex-wrap"
+          : "overflow-x-auto overscroll-x-contain scroll-smooth gf-no-scrollbar"
+      } ${className}`}
     >
       {options.map((option) => {
         const isSelected = value === option;

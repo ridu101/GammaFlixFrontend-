@@ -7,15 +7,22 @@ import AdvancedMovieCard from "@/components/movie/AdvancedMovieCard.jsx";
 import PosterArt from "@/components/ui/PosterArt.jsx";
 import CinematicHero from "@/components/hero/CinematicHero.jsx";
 import CategoryFilterBar from "@/components/category/CategoryFilterBar.jsx";
-
-const SERIES_GENRES = ["All", "Thriller", "Sci-Fi", "Mystery", "Drama", "Action", "Kids"];
+import { getCatalogCategories } from "@/services/apiAdapters.js";
 
 export default function SeriesClient({ initialSeries = [], latestEpisodes = [] }) {
   const [genre, setGenre] = useState("All");
+  const genreOptions = useMemo(
+    () => ["All", ...getCatalogCategories(initialSeries)],
+    [initialSeries]
+  );
 
   const filtered = useMemo(() => {
     if (genre === "All") return initialSeries;
-    return initialSeries.filter((s) => (s.genres || []).includes(genre));
+    return initialSeries.filter((item) =>
+      [...(item.genres || []), item.category].some(
+        (category) => typeof category === "string" && category.trim() === genre
+      )
+    );
   }, [initialSeries, genre]);
   const heroItems = initialSeries.slice(0, 4);
 
@@ -27,16 +34,18 @@ export default function SeriesClient({ initialSeries = [], latestEpisodes = [] }
           <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Web Series & Originals
           </h1>
-          <CategoryFilterBar
-            options={SERIES_GENRES}
-            value={genre}
-            onChange={setGenre}
-            label="Filter series by genre"
-          />
+          {genreOptions.length > 1 && (
+            <CategoryFilterBar
+              options={genreOptions}
+              value={genre}
+              onChange={setGenre}
+              label="Filter series by API category"
+            />
+          )}
         </div>
 
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-5 pb-8">
+          <div className="gf-video-card-grid pb-8">
             {filtered.map((item) => (
               <AdvancedMovieCard key={item.id} item={item} variant="original" />
             ))}

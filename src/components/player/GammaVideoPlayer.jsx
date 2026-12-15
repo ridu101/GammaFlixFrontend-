@@ -25,8 +25,8 @@ const SUBTITLE_OPTIONS = ["Off", "English", "Bangla"];
 
 export default function GammaVideoPlayer({
   title,
-  subtitle = "",
   videoUrl,
+  externalError = "",
   poster,
   initialProgressSeconds = 0,
   skipIntroStart = 8,
@@ -41,7 +41,6 @@ export default function GammaVideoPlayer({
 }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
-  const canvasRef = useRef(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(initialProgressSeconds || 0);
@@ -53,17 +52,16 @@ export default function GammaVideoPlayer({
   const [subtitleLang, setSubtitleLang] = useState("Off");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [useSyntheticStream, setUseSyntheticStream] = useState(!videoUrl);
   const [activeMenu, setActiveMenu] = useState(null);
   const [controlsVisible, setControlsVisible] = useState(true);
+  const [playerError, setPlayerError] = useState("");
 
   const hideTimerRef = useRef(null);
-  const syntheticRafRef = useRef(null);
 
   useEffect(() => {
-    setLoading(!useSyntheticStream && Boolean(videoUrl));
+    setLoading(Boolean(videoUrl));
     setCurrentTime(initialProgressSeconds || 0);
-    setUseSyntheticStream(!videoUrl);
+    setPlayerError("");
   }, [videoUrl, initialProgressSeconds]);
 
   const handleLoadedMetadata = () => {
@@ -79,75 +77,60 @@ export default function GammaVideoPlayer({
   };
 
   useEffect(() => {
-    if (!useSyntheticStream) return;
-    setLoading(false);
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let lastTs = performance.now();
+    const video = videoRef.current;
+    if (!video || !videoUrl) return undefined;
 
-    const drawFrame = (now) => {
-      const dt = (now - lastTs) / 1000;
-      lastTs = now;
+    let active = true;
+    let hls;
+    const isHlsStream = /\.m3u8(?:$|[?#])/i.test(videoUrl);
 
-      if (isPlaying) {
-        setCurrentTime((prev) => {
-          const next = prev + dt * playbackRate;
-          if (next >= duration) {
-            if (autoplayNext && onNextEpisode) {
-              onNextEpisode();
-            }
-            return 0;
-          }
-          return next;
-        });
+    async function attachStream() {
+      if (!isHlsStream) {
+        video.src = videoUrl;
+        video.load();
+        return;
       }
+      try {
+        const { default: Hls } = await import("hls.js");
+        if (!active) return;
+        if (Hls.isSupported()) {
+          hls = new Hls();
+          hls.loadSource(videoUrl);
+          hls.attachMedia(video);
+          hls.on(Hls.Events.ERROR, (_event, data) => {
+            if (data.fatal) {
+              setLoading(false);
+              setPlayerError("The HLS stream could not be played.");
+            }
+          });
+        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = videoUrl;
+          video.load();
+        } else {
+          setLoading(false);
+          setPlayerError("This browser cannot play HLS streams.");
+        }
+      } catch (error) {
+        if (active) {
+          setLoading(false);
+          setPlayerError(
+            error instanceof Error
+              ? `Could not initialize playback: ${error.message}`
+              : "Could not initialize playback."
+          );
+        }
+      }
+    }
 
-      const w = canvas.width;
-      const h = canvas.height;
-      const t = now * 0.001;
-
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#080808");
-      grad.addColorStop(0.5, "#1A0B0D");
-      grad.addColorStop(1, "#0D0D0D");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.save();
-      ctx.globalAlpha = 0.28;
-      ctx.fillStyle = "#ED1C24";
-      ctx.beginPath();
-      ctx.arc(w * 0.35 + Math.sin(t * 0.7) * 80, h * 0.45 + Math.cos(t * 0.5) * 35, 190, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#B5121B";
-      ctx.beginPath();
-      ctx.arc(w * 0.68 + Math.cos(t * 0.6) * 70, h * 0.55 + Math.sin(t * 0.4) * 40, 160, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      ctx.fillStyle = "rgba(0,0,0,0.72)";
-      ctx.fillRect(0, 0, w, 48);
-      ctx.fillRect(0, h - 48, w, 48);
-
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "700 24px Outfit, sans-serif";
-      ctx.fillText(title || "GammaFlix Stream", 44, h / 2 - 8);
-      ctx.fillStyle = "#ED1C24";
-      ctx.font = "600 13px Plus Jakarta Sans, sans-serif";
-      ctx.fillText(
-        `DEMO STREAM REEL · ${quality} · ${isPlaying ? "PLAYING" : "PAUSED"}`,
-        44,
-        h / 2 + 22
-      );
-
-      syntheticRafRef.current = requestAnimationFrame(drawFrame);
+    attachStream();
+    return () => {
+      active = false;
+      hls?.destroy();
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
     };
-
-    syntheticRafRef.current = requestAnimationFrame(drawFrame);
-    return () => cancelAnimationFrame(syntheticRafRef.current);
-  }, [useSyntheticStream, isPlaying, playbackRate, duration, title, quality, autoplayNext, onNextEpisode]);
+  }, [videoUrl]);
 
   useEffect(() => {
     if (!onProgressUpdate || currentTime <= 2) return;
@@ -158,10 +141,6 @@ export default function GammaVideoPlayer({
   }, [currentTime, duration, onProgressUpdate]);
 
   const togglePlay = () => {
-    if (useSyntheticStream) {
-      setIsPlaying((p) => !p);
-      return;
-    }
     const vid = videoRef.current;
     if (!vid) return;
     if (vid.paused) {
@@ -175,7 +154,7 @@ export default function GammaVideoPlayer({
   const seekBy = (delta) => {
     const next = Math.max(0, Math.min(duration, currentTime + delta));
     setCurrentTime(next);
-    if (videoRef.current && !useSyntheticStream) {
+    if (videoRef.current) {
       videoRef.current.currentTime = next;
     }
   };
@@ -183,7 +162,7 @@ export default function GammaVideoPlayer({
   const handleSeekBar = (e) => {
     const val = parseFloat(e.target.value);
     setCurrentTime(val);
-    if (videoRef.current && !useSyntheticStream) {
+    if (videoRef.current) {
       videoRef.current.currentTime = val;
     }
   };
@@ -271,10 +250,9 @@ export default function GammaVideoPlayer({
       onMouseLeave={() => isPlaying && setControlsVisible(false)}
       className="relative w-full aspect-video max-h-[82vh] bg-black rounded-2xl overflow-hidden border border-white/15 shadow-2xl select-none group"
     >
-      {!useSyntheticStream ? (
+      {videoUrl ? (
         <video
           ref={videoRef}
-          src={videoUrl}
           poster={poster || undefined}
           playsInline
           onClick={togglePlay}
@@ -291,19 +269,24 @@ export default function GammaVideoPlayer({
             if (autoplayNext && onNextEpisode) onNextEpisode();
           }}
           onError={() => {
-            setUseSyntheticStream(true);
             setLoading(false);
+            setPlayerError("This video stream could not be played.");
           }}
           className="w-full h-full object-contain bg-black cursor-pointer"
         />
       ) : (
-        <canvas
-          ref={canvasRef}
-          width={1280}
-          height={720}
-          onClick={togglePlay}
-          className="w-full h-full object-cover cursor-pointer"
-        />
+        <div className="grid h-full w-full place-items-center bg-black px-6 text-center">
+          <p className="max-w-lg text-sm text-white/80">Stream unavailable</p>
+        </div>
+      )}
+
+      {(playerError || externalError) && (
+        <div
+          role="alert"
+          className="absolute inset-x-4 top-20 z-30 rounded-xl border border-red-500/30 bg-black/85 px-4 py-3 text-center text-xs text-red-200"
+        >
+          {playerError || externalError}
+        </div>
       )}
 
       {loading && (
@@ -316,9 +299,7 @@ export default function GammaVideoPlayer({
       {subtitleLang !== "Off" && (
         <div className="pointer-events-none absolute bottom-24 inset-x-0 flex justify-center px-6">
           <p className="px-4 py-1.5 rounded-lg bg-black/80 text-white text-sm sm:text-base font-medium text-center max-w-xl">
-            {subtitleLang === "Bangla"
-              ? "[ডেমো সাবটাইটেল] শহরের আলো নিভে যাওয়ার আগেই সত্যটা খুঁজে বের করতে হবে।"
-              : "[Demo Subtitle] Before the city grid goes dark, the truth has to surface."}
+            {subtitleLang}
           </p>
         </div>
       )}
@@ -331,7 +312,7 @@ export default function GammaVideoPlayer({
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111]/90 hover:bg-[#ED1C24] border border-white/25 text-white text-xs font-semibold backdrop-blur-md transition-colors shadow-lg"
           >
             <FastForward className="w-3.5 h-3.5" />
-            Skip Recap (Demo)
+            Skip Recap
           </button>
         )}
         {showSkipIntro && (
@@ -341,7 +322,7 @@ export default function GammaVideoPlayer({
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111]/90 hover:bg-[#ED1C24] border border-white/25 text-white text-xs font-semibold backdrop-blur-md transition-colors shadow-lg"
           >
             <FastForward className="w-3.5 h-3.5" />
-            Skip Intro (Demo)
+            Skip Intro
           </button>
         )}
       </div>
@@ -366,16 +347,8 @@ export default function GammaVideoPlayer({
           <h2 className="font-display font-semibold text-sm sm:text-lg text-white truncate">
             {title}
           </h2>
-          {subtitle && <p className="text-xs text-[#A3A3A3] truncate">{subtitle}</p>}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setUseSyntheticStream((s) => !s)}
-          className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium text-white/90 whitespace-nowrap shrink-0"
-        >
-          {useSyntheticStream ? "Demo Canvas Stream" : "HTML5 Video Stream"}
-        </button>
       </div>
 
       <div
@@ -532,7 +505,7 @@ export default function GammaVideoPlayer({
               </button>
               {activeMenu === "subtitles" && (
                 <div className="absolute right-0 bottom-10 w-40 rounded-xl bg-[#111111] border border-white/15 p-1.5 shadow-2xl">
-                  <p className="px-2.5 py-1 text-[10px] text-[#A3A3A3]">Subtitles (Demo UI)</p>
+                  <p className="px-2.5 py-1 text-[10px] text-[#A3A3A3]">Subtitles</p>
                   {SUBTITLE_OPTIONS.map((sub) => (
                     <button
                       key={sub}
@@ -562,7 +535,7 @@ export default function GammaVideoPlayer({
               </button>
               {activeMenu === "quality" && (
                 <div className="absolute right-0 bottom-10 w-44 rounded-xl bg-[#111111] border border-white/15 p-1.5 shadow-2xl">
-                  <p className="px-2.5 py-1 text-[10px] text-[#A3A3A3]">Video Quality (Demo UI)</p>
+                  <p className="px-2.5 py-1 text-[10px] text-[#A3A3A3]">Video Quality</p>
                   {QUALITY_OPTIONS.map((q) => (
                     <button
                       key={q}

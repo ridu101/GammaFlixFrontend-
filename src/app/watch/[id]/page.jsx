@@ -2,6 +2,7 @@ import { categoryService } from "@/services/categoryService.js";
 import { dramaService } from "@/services/dramaService.js";
 import { movieService } from "@/services/movieService.js";
 import { sportsService } from "@/services/sportsService.js";
+import { seriesService } from "@/services/seriesService.js";
 import WatchClient from "@/components/pages/WatchClient.jsx";
 
 async function resolveWatchMedia(id) {
@@ -15,6 +16,9 @@ async function resolveWatchMedia(id) {
   }
   if (!found) {
     found = await sportsService.getSportById(id);
+  }
+  if (!found) {
+    found = await seriesService.getSeriesBySlug(id);
   }
 
   const catalog =

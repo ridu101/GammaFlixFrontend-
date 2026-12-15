@@ -1,18 +1,28 @@
 "use client";
 
-import { useState } from "react";
-import { KIDS_CATEGORIES } from "@/data/categories.js";
+import { useMemo, useState } from "react";
 import AdvancedMovieCard from "@/components/movie/AdvancedMovieCard.jsx";
 import CinematicHero from "@/components/hero/CinematicHero.jsx";
 import CategoryFilterBar from "@/components/category/CategoryFilterBar.jsx";
+import { getCatalogCategories } from "@/services/apiAdapters.js";
 
 export default function KidsClient({ items = [] }) {
   const [category, setCategory] = useState("All");
+  const categoryOptions = useMemo(
+    () => ["All", ...getCatalogCategories(items)],
+    [items]
+  );
 
   const filtered =
     category === "All"
       ? items
-      : items.filter((item) => (item.genres || []).includes(category));
+      : items.filter((item) =>
+          [...(item.genres || []), item.category].some(
+            (itemCategory) =>
+              typeof itemCategory === "string" &&
+              itemCategory.trim() === category
+          )
+        );
 
   return (
     <div className="min-h-screen bg-[#080808] pb-20">
@@ -22,15 +32,17 @@ export default function KidsClient({ items = [] }) {
           <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Cartoons, Wonder &amp; Adventure
           </h1>
-          <CategoryFilterBar
-            options={KIDS_CATEGORIES}
-            value={category}
-            onChange={setCategory}
-            label="Filter kids content by category"
-          />
+          {categoryOptions.length > 1 && (
+            <CategoryFilterBar
+              options={categoryOptions}
+              value={category}
+              onChange={setCategory}
+              label="Filter kids content by API category"
+            />
+          )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-5 pb-8">
+        <div className="gf-video-card-grid pb-8">
           {filtered.map((item) => (
             <AdvancedMovieCard key={item.id} item={item} variant="standard" />
           ))}
